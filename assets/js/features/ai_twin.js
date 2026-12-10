@@ -67,7 +67,7 @@ function initAITwin() {
     }
 
     const kb = [
-        { q: ["openfrontier", "studio", "agency", "company", "services", "audit"], a: "Anurag is the Founder of <b>OpenFrontier Labs</b> (<a href='https://openfrontierlabs.tech' style='color:#00ff66;'>openfrontierlabs.tech</a>), shipping FastAPI AI automations, financial PDF parsers, Power BI/SQL analytics, and offline Edge CV systems." },
+        { q: ["openfrontier", "studio", "agency", "company", "services", "audit"], a: "Anurag builds systems at <b>OpenFrontier Labs</b> (<a href='https://openfrontierlabs.tech' style='color:#00ff66;'>openfrontierlabs.tech</a>), shipping FastAPI AI automations, financial PDF parsers, Power BI/SQL analytics, and offline Edge CV systems." },
         { q: ["fintura", "pdf", "rls", "fastapi"], a: "With <b>Fintura</b>, Anurag engineered vectorized Pandas PDF extraction across 5+ bank statement formats achieving 400x throughput and 45ms API latency secured by PostgreSQL Row-Level Security." },
         { q: ["rag", "gita", "ai", "llm", "bot", "telegram"], a: "He deployed <b>Gita AI API</b> on Docker + GCP Cloud Run (<300ms Cosine/KNN vector retrieval, 99.9% uptime) alongside async aiogram Telegram &amp; WhatsApp AI agents." },
         { q: ["sql", "database", "postgres", "power bi", "tableau", "vinayak", "analytics"], a: "At Vinayak Logistics (Jun–Aug 2025), Anurag modeled 50,000+ shipment records using Python &amp; SQL route optimization (+25% fleet accuracy, -15% projected fuel cost) plus Power BI DAX &amp; Tableau LOD suites." },

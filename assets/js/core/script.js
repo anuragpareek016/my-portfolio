@@ -260,9 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const stackTags = (project.stack || [])
                 .map(tag => `<span class="exec-tag">#${escapeHTML(tag)}</span>`)
                 .join('');
-            const demoHTML = project.demo
-                ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer" class="btn secondary project-demo-btn"><i class="fa-solid fa-bolt"></i> Live Demo</a>`
-                : '';
 
             card.innerHTML = `
                 ${cornerRepoHTML}
@@ -270,10 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3>${escapeHTML(project.title)}</h3>
                     <p>${escapeHTML(project.desc)}</p>
                 </div>
-                <div class="project-card-bottom">
-                    ${stackTags ? `<div class="exec-tags">${stackTags}</div>` : ''}
-                    ${demoHTML ? `<div class="project-actions">${demoHTML}</div>` : ''}
-                </div>
+                ${stackTags ? `<div class="project-card-bottom"><div class="exec-tags">${stackTags}</div></div>` : ''}
             `;
             projectsContainer.appendChild(card);
         });
@@ -469,10 +463,10 @@ window.downloadVCard = function() {
 VERSION:3.0
 N:Pareek;Anurag;;;
 FN:Anurag Pareek
-TITLE:Founder & Principal Systems Engineer — OpenFrontier Labs
+TITLE:Systems & AI Engineer - OpenFrontier Labs
 EMAIL:anuragpareek@openfrontierlabs.tech
 URL:https://anurag.openfrontierlabs.tech
-NOTE:AI Automation, FastAPI, Postgres RLS, Power BI & Edge CV — https://openfrontierlabs.tech
+NOTE:AI Automation, FastAPI, Postgres RLS, Power BI & Edge CV - https://openfrontierlabs.tech
 END:VCARD`;
     
     const blob = new Blob([vcard], { type: 'text/vcard' });
@@ -494,7 +488,7 @@ END:VCARD`;
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Anurag Pareek",
-        "jobTitle": "Founder & Principal Systems Engineer",
+        "jobTitle": "Systems & AI Engineer",
         "worksFor": {
             "@type": "Organization",
             "name": "OpenFrontier Labs",

@@ -1,6 +1,6 @@
 const experienceData = [
     {
-        role: "Founder & Principal Systems Engineer",
+        role: "Systems & AI Engineer",
         company: "OpenFrontier Labs",
         year: "Apr 2024 – Present",
         tags: ["FastAPI", "PostgreSQL RLS", "Production RAG", "Edge YOLO", "Automation"],

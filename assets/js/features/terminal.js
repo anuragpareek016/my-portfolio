@@ -229,7 +229,7 @@ function initQuakeTerm() {
             } else if (cmd === 'cat resume' || cmd === 'resume') {
                 printOut(`
                     <div style="color: #e1e1e6; border-left: 2px solid #00d2ff; padding-left: 10px;">
-                        <strong>ANURAG PAREEK</strong> — Founder &amp; Principal Systems Engineer (OpenFrontier Labs)<br>
+                        <strong>ANURAG PAREEK</strong> - Systems &amp; AI Engineer (OpenFrontier Labs)<br>
                         🎓 Education: B.Tech CSE, GLA University (2022–2026)<br>
                         📜 Certs: Harvard CS50P, Postman API Student Expert, TCS Virtual Internships<br>
                         💡 Focus: FastAPI RAG, 400x PDF Extraction, PostgreSQL RLS, Power BI DAX, Edge YOLO
@@ -245,10 +245,10 @@ function initQuakeTerm() {
             } else if (cmd === 'projects') {
                 printOut(`
                     <div style="color: #c8d6e5;">
-                        1. 💳 <b style="color:#00ff66;">Fintura</b> — 400x PDF Parsing + Postgres RLS (fintura-eight.vercel.app)<br>
-                        2. 🧠 <b style="color:#00d2ff;">Gita AI API</b> — Semantic Vector Search &amp; RAG (&lt;300ms Cloud Run)<br>
-                        3. 📦 <b style="color:#00ff66;">Logistics Vision AI</b> — Offline Edge YOLO (-40% audit errors)<br>
-                        4. 📖 <b style="color:#00d2ff;">FlipBook Reader</b> — Native 3D GPU PDF Reader (macOS / Windows)
+                        1. 💳 <b style="color:#00ff66;">Fintura</b> - 400x PDF Parsing + Postgres RLS (fintura-eight.vercel.app)<br>
+                        2. 🧠 <b style="color:#00d2ff;">Gita AI API</b> - Semantic Vector Search &amp; RAG (&lt;300ms Cloud Run)<br>
+                        3. 📦 <b style="color:#00ff66;">Logistics Vision AI</b> - Offline Edge YOLO (-40% audit errors)<br>
+                        4. 📖 <b style="color:#00d2ff;">FlipBook Reader</b> - Native 3D GPU PDF Reader (macOS / Windows)
                     </div>
                 `);
             } else if (cmd.startsWith('ping')) {
@@ -346,7 +346,7 @@ function initQuakeTerm() {
                 const q = quotes[Math.floor(Math.random()*quotes.length)];
                 printOut(`<div style="color:#2ed573;">💡 <i>"${q}"</i></div>`);
             } else if (cmd === 'whoami') {
-                printOut(`<strong style="color:#00d2ff;">anurag_pareek : Founder &amp; Principal Systems Engineer at OpenFrontier Labs</strong>`);
+                printOut(`<strong style="color:#00d2ff;">anurag_pareek : Systems &amp; AI Engineer at OpenFrontier Labs</strong>`);
             } else if (cmd === 'uname -a') {
                 printOut(`Darwin Anurag-MacBook-Pro.local 24.0.0 Darwin Kernel Version 24.0.0: root:agentic-cpu arm64`);
             } else if (cmd === 'uptime') {
