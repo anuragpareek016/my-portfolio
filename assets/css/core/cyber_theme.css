@@ -66,12 +66,30 @@ h1, h2, h3, h4, h5, h6, .logo, .section-title, .hero-content h1 {
 }
 
 .hero-text {
-    text-align: justify !important;
+    text-align: left !important;
     line-height: 1.7 !important;
     letter-spacing: 0.02em !important;
     max-width: 600px !important;
     margin-top: 1rem !important;
     margin-left: 4px !important;
+}
+
+.hero-brand-link {
+    color: var(--heading-color) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hero-brand-link:hover {
+    border-bottom-color: var(--heading-color);
+    opacity: 0.9;
+}
+
+body.light-mode .hero-brand-link {
+    border-bottom-color: rgba(15, 23, 42, 0.35);
 }
 
 .cta-buttons {
