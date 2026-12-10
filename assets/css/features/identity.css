@@ -321,6 +321,12 @@ body.light-mode .identity-name-container {
 body.light-mode .id-char {
     color: #0f172a !important;
 }
+body.light-mode .hero-identity-wrapper.verified .id-char {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    -webkit-text-stroke: 1.4px rgba(0, 0, 0, 0.92) !important;
+    text-shadow: 0 0 12px rgba(0, 0, 0, 0.14) !important;
+}
 body.light-mode .id-cursor {
     color: #0f172a !important;
     text-shadow: 0 0 10px rgba(15, 23, 42, 0.2) !important;
@@ -330,6 +336,9 @@ body.light-mode .id-bracket {
 }
 body.light-mode .hero-identity-wrapper.hovering .id-bracket {
     color: rgba(15, 23, 42, 0.8) !important;
+}
+body.light-mode .hero-identity-wrapper.verified .id-bracket {
+    color: transparent !important;
 }
 body.light-mode .id-status-text {
     color: #0f172a !important;
