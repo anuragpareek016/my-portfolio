@@ -231,6 +231,17 @@
     transform: scale(1.04);
     text-shadow: 0 0 20px rgba(0, 255, 102, 0.45);
 }
+@keyframes monogram-dot-pulse {
+    0%, 100% { opacity: 1; text-shadow: 0 0 12px rgba(0, 255, 102, 0.75); }
+    50% { opacity: 0.65; text-shadow: 0 0 6px rgba(0, 255, 102, 0.35); }
+}
+.hero-identity-wrapper.collapsed .id-cursor {
+    margin-left: 1px !important;
+    margin-right: 0 !important;
+    color: #00ff66 !important;
+    text-shadow: 0 0 12px rgba(0, 255, 102, 0.65) !important;
+    animation: monogram-dot-pulse 1.8s infinite ease-in-out !important;
+}
 .hero-identity-wrapper.verified .id-bracket {
     color: rgba(255, 255, 255, 0);
 }
@@ -381,6 +392,12 @@ body.light-mode .hero-identity-wrapper.collapsed .id-char.id-monogram {
 body.light-mode .id-cursor {
     color: #0f172a !important;
     text-shadow: 0 0 10px rgba(15, 23, 42, 0.2) !important;
+}
+body.light-mode .hero-identity-wrapper.collapsed .id-cursor {
+    color: #000000 !important;
+    text-shadow: none !important;
+    animation: none !important;
+    opacity: 1 !important;
 }
 body.light-mode .id-bracket {
     color: transparent !important;

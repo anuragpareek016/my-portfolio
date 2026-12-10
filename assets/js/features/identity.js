@@ -216,6 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isHovering = true;
         isDetecting = false;
         wrapper.classList.remove('detecting', 'collapsed', 'verified');
+        cursorSpan.textContent = '_';
         charElements.forEach(el => { el.style.color = ''; el.style.textShadow = ''; });
         trimElements.forEach(el => { el.style.maxWidth = ''; });
         spaceElements.forEach(sp => { sp.style.width = '1rem'; sp.style.maxWidth = ''; });
@@ -267,6 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         wrapper.classList.remove('hovering', 'verified');
+        cursorSpan.textContent = '_';
         
         // Cleanup labels & particles
         authLabelsContainer.innerHTML = '';
@@ -355,7 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 void charsContainer.offsetWidth;
                 wrapper.classList.add('collapsed');
-                updateStatus("SIGNATURE LOCKED: AP ✓");
+                cursorSpan.textContent = '.';
+                updateStatus("SIGNATURE LOCKED: AP.");
             }, 950);
         }, 350);
     }
