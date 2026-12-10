@@ -254,22 +254,25 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsData.forEach((project, index) => {
             const card = document.createElement('div');
             card.className = `about-card glass scroll-reveal delay-${(index % 3) * 100}`;
+            const cornerRepoHTML = project.repo
+                ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="project-corner-repo" aria-label="${escapeHTML(project.title)} GitHub repository" title="View on GitHub"><i class="fa-brands fa-github"></i></a>`
+                : '';
             const stackTags = (project.stack || [])
-                .map(tag => `<span class="project-tag">#${escapeHTML(tag)}</span>`)
+                .map(tag => `<span class="exec-tag">#${escapeHTML(tag)}</span>`)
                 .join('');
-            const linksHTML = [
-                project.repo ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="btn secondary project-icon-btn" aria-label="${escapeHTML(project.title)} GitHub repository" title="View on GitHub"><i class="fa-brands fa-github"></i></a>` : '',
-                project.demo ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer" class="btn secondary project-demo-btn"><i class="fa-solid fa-bolt"></i> Live Demo</a>` : ''
-            ].filter(Boolean).join('');
+            const demoHTML = project.demo
+                ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer" class="btn secondary project-demo-btn"><i class="fa-solid fa-bolt"></i> Live Demo</a>`
+                : '';
 
             card.innerHTML = `
+                ${cornerRepoHTML}
                 <div class="project-card-top">
                     <h3>${escapeHTML(project.title)}</h3>
                     <p>${escapeHTML(project.desc)}</p>
                 </div>
                 <div class="project-card-bottom">
-                    ${stackTags ? `<div class="project-tags">${stackTags}</div>` : ''}
-                    ${linksHTML ? `<div class="project-actions">${linksHTML}</div>` : ''}
+                    ${stackTags ? `<div class="exec-tags">${stackTags}</div>` : ''}
+                    ${demoHTML ? `<div class="project-actions">${demoHTML}</div>` : ''}
                 </div>
             `;
             projectsContainer.appendChild(card);
