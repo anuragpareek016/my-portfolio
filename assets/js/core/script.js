@@ -255,18 +255,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = `about-card glass scroll-reveal delay-${(index % 3) * 100}`;
             const stackTags = (project.stack || [])
-                .map(tag => `<span class="exec-tag">#${escapeHTML(tag)}</span>`)
+                .map(tag => `<span class="project-tag">#${escapeHTML(tag)}</span>`)
                 .join('');
             const linksHTML = [
-                project.demo ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer" class="btn secondary" style="padding:6px 12px; font-size:0.74rem;"><i class="fa-solid fa-bolt"></i> Live Demo</a>` : '',
-                project.repo ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="btn secondary" style="padding:6px 12px; font-size:0.74rem;"><i class="fa-brands fa-github"></i> Source</a>` : ''
+                project.repo ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="btn secondary project-icon-btn" aria-label="${escapeHTML(project.title)} GitHub repository" title="View on GitHub"><i class="fa-brands fa-github"></i></a>` : '',
+                project.demo ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer" class="btn secondary project-demo-btn"><i class="fa-solid fa-bolt"></i> Live Demo</a>` : ''
             ].filter(Boolean).join('');
 
             card.innerHTML = `
-                <h3>${escapeHTML(project.title)}</h3>
-                <p>${escapeHTML(project.desc)}</p>
-                ${stackTags ? `<div class="exec-tags" style="margin-top:12px;">${stackTags}</div>` : ''}
-                ${linksHTML ? `<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">${linksHTML}</div>` : ''}
+                <div class="project-card-top">
+                    <h3>${escapeHTML(project.title)}</h3>
+                    <p>${escapeHTML(project.desc)}</p>
+                </div>
+                <div class="project-card-bottom">
+                    ${stackTags ? `<div class="project-tags">${stackTags}</div>` : ''}
+                    ${linksHTML ? `<div class="project-actions">${linksHTML}</div>` : ''}
+                </div>
             `;
             projectsContainer.appendChild(card);
         });
