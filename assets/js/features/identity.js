@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     heroContent.replaceChild(wrapper, oldTypingText);
 
     const nameStr = "ANURAG PAREEK";
+    const keepIndices = new Set([0, 7]); // A, P
     const charsContainer = document.getElementById('id-name-chars');
     const scanLine = wrapper.querySelector('.id-scan-line');
     const statusText = document.getElementById('id-status-text');
@@ -41,20 +42,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Split letters
     const charElements = [];
+    const trimElements = [];
+    const spaceElements = [];
     for (let i = 0; i < nameStr.length; i++) {
         const char = nameStr[i];
         if (char === ' ') {
             const space = document.createElement('span');
+            space.className = 'id-space';
             space.style.width = '1rem';
+            space.dataset.natW = '16';
             charsContainer.appendChild(space);
+            spaceElements.push(space);
         } else {
             const span = document.createElement('span');
-            span.className = 'id-char';
+            const isMonogram = keepIndices.has(i);
+            span.className = isMonogram ? 'id-char id-monogram' : 'id-char id-trim';
             span.textContent = char;
             charsContainer.appendChild(span);
             charElements.push(span);
+            if (!isMonogram) trimElements.push(span);
         }
     }
+
+    function captureNaturalWidths() {
+        trimElements.forEach(el => {
+            if (!wrapper.classList.contains('collapsed')) {
+                const w = Math.ceil(el.getBoundingClientRect().width);
+                if (w > 0) el.dataset.natW = String(w);
+            }
+        });
+        spaceElements.forEach(sp => {
+            if (!wrapper.classList.contains('collapsed')) {
+                const w = Math.ceil(sp.getBoundingClientRect().width) || 16;
+                sp.dataset.natW = String(w);
+            }
+        });
+    }
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(captureNaturalWidths);
+    }
+    setTimeout(captureNaturalWidths, 200);
     
     // Add the cursor directly after the text
     const cursorSpan = document.createElement('span');
@@ -143,6 +170,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let isDetecting = false;
     let isHovering = false;
     let authTimeout;
+    let stageTimeout;
+    let collapseTimeout;
+    let expandCleanupTimeout;
 
     // Subtle magnetism
     document.addEventListener('mousemove', (e) => {
@@ -182,9 +212,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     wrapper.addEventListener('mouseenter', () => {
         if (prefersReducedMotion) return;
+        clearTimeout(expandCleanupTimeout);
         isHovering = true;
         isDetecting = false;
-        wrapper.classList.remove('detecting');
+        wrapper.classList.remove('detecting', 'collapsed', 'verified');
+        charElements.forEach(el => { el.style.color = ''; el.style.textShadow = ''; });
+        trimElements.forEach(el => { el.style.maxWidth = ''; });
+        spaceElements.forEach(sp => { sp.style.width = '1rem'; sp.style.maxWidth = ''; });
+        captureNaturalWidths();
+        wrapper.style.minWidth = `${Math.ceil(wrapper.getBoundingClientRect().width)}px`;
         wrapper.classList.add('hovering');
         
         // Stage 1: Detection
@@ -200,8 +236,37 @@ document.addEventListener('DOMContentLoaded', () => {
         if (prefersReducedMotion) return;
         isHovering = false;
         clearTimeout(authTimeout);
-        wrapper.classList.remove('hovering');
-        wrapper.classList.remove('verified');
+        clearTimeout(stageTimeout);
+        clearTimeout(collapseTimeout);
+
+        const wasCollapsed = wrapper.classList.contains('collapsed');
+        if (wasCollapsed) {
+            trimElements.forEach(el => { el.style.maxWidth = '0px'; });
+            spaceElements.forEach(sp => { sp.style.width = '0px'; sp.style.maxWidth = '0px'; });
+            void charsContainer.offsetWidth;
+            wrapper.classList.remove('collapsed');
+            requestAnimationFrame(() => {
+                trimElements.forEach(el => { el.style.maxWidth = `${el.dataset.natW || 60}px`; });
+                spaceElements.forEach(sp => {
+                    const nw = sp.dataset.natW || '16';
+                    sp.style.width = `${nw}px`;
+                    sp.style.maxWidth = `${nw}px`;
+                });
+            });
+            expandCleanupTimeout = setTimeout(() => {
+                if (!isHovering) {
+                    trimElements.forEach(el => { el.style.maxWidth = ''; });
+                    spaceElements.forEach(sp => { sp.style.width = '1rem'; sp.style.maxWidth = ''; });
+                    wrapper.style.minWidth = '';
+                }
+            }, 580);
+        } else {
+            trimElements.forEach(el => { el.style.maxWidth = ''; });
+            spaceElements.forEach(sp => { sp.style.width = '1rem'; sp.style.maxWidth = ''; });
+            wrapper.style.minWidth = '';
+        }
+
+        wrapper.classList.remove('hovering', 'verified');
         
         // Cleanup labels & particles
         authLabelsContainer.innerHTML = '';
@@ -249,8 +314,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }, i * 50);
         });
 
-        // Stage 3: Verification
-        setTimeout(() => {
+        // Stage 3: Verification (A, P stay filled; rest turn hollow)
+        stageTimeout = setTimeout(() => {
             if (!isHovering) return;
             wrapper.classList.add('verified');
             updateStatus("IDENTITY VERIFIED ✓");
@@ -275,6 +340,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     particle.style.opacity = '0';
                 }, 300);
             }
+
+            // Stage 4 (~1s later): Smoothly collapse hollow letters to reveal solid AP
+            collapseTimeout = setTimeout(() => {
+                if (!isHovering) return;
+                captureNaturalWidths();
+                trimElements.forEach(el => {
+                    el.style.maxWidth = `${el.dataset.natW || Math.ceil(el.getBoundingClientRect().width)}px`;
+                });
+                spaceElements.forEach(sp => {
+                    const nw = sp.dataset.natW || '16';
+                    sp.style.width = `${nw}px`;
+                    sp.style.maxWidth = `${nw}px`;
+                });
+                void charsContainer.offsetWidth;
+                wrapper.classList.add('collapsed');
+                updateStatus("SIGNATURE LOCKED: AP ✓");
+            }, 950);
         }, 350);
     }
 });
