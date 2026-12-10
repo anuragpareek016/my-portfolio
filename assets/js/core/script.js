@@ -32,10 +32,11 @@ if ('serviceWorker' in navigator) {
             console.log('ServiceWorker registration failed: ', err);
         });
 
-        // Refresh the page once the new ServiceWorker has taken over
+        // Refresh only when an existing ServiceWorker is replaced by a newer version
+        const hadController = !!navigator.serviceWorker.controller;
         let refreshing = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (!refreshing) {
+            if (hadController && !refreshing) {
                 refreshing = true;
                 console.log('ServiceWorker controller changed. Reloading page...');
                 window.location.reload();
@@ -193,16 +194,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = document.getElementById('email').value;
             const message = document.getElementById('message').value;
 
-            // Format the message
-            const formattedMessage = `Hello Anurag, I would like to get in touch.%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Message:* ${message}`;
+            const formattedMessage = `Hello Anurag, I would like to get in touch.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}`;
 
-            // WhatsApp API URL
-            // REPLACE '91XXXXXXXXXX' with your actual phone number (including country code, no +)
             const phoneNumber = '916900438634';
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${formattedMessage}`;
 
-            // Open in new tab
-            window.open(whatsappURL, '_blank');
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
         });
     }
 
@@ -257,9 +254,19 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsData.forEach((project, index) => {
             const card = document.createElement('div');
             card.className = `about-card glass scroll-reveal delay-${(index % 3) * 100}`;
+            const stackTags = (project.stack || [])
+                .map(tag => `<span class="exec-tag">#${escapeHTML(tag)}</span>`)
+                .join('');
+            const linksHTML = [
+                project.demo ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer" class="btn secondary" style="padding:6px 12px; font-size:0.74rem;"><i class="fa-solid fa-bolt"></i> Live Demo</a>` : '',
+                project.repo ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="btn secondary" style="padding:6px 12px; font-size:0.74rem;"><i class="fa-brands fa-github"></i> Source</a>` : ''
+            ].filter(Boolean).join('');
+
             card.innerHTML = `
                 <h3>${escapeHTML(project.title)}</h3>
                 <p>${escapeHTML(project.desc)}</p>
+                ${stackTags ? `<div class="exec-tags" style="margin-top:12px;">${stackTags}</div>` : ''}
+                ${linksHTML ? `<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">${linksHTML}</div>` : ''}
             `;
             projectsContainer.appendChild(card);
         });
@@ -388,7 +395,7 @@ window.addEventListener('load', assignDockActiveLink);
     console.log(`%c${asciiArt}`, "color: #00d2ff; font-weight: bold; text-shadow: 0 0 10px #00d2ff;");
     console.log("%c>>> SYSTEM BREACH DETECTED... Just kidding.", "color: #ff0055; font-size: 14px; font-weight: bold;");
     console.log("%c>>> If you are inspecting this, you should probably hire me.", "color: #2ed573; font-size: 16px; font-weight: bold;");
-    console.log("%c>>> Contact: anuragpareek016@gmail.com", "color: #fff; font-size: 12px; background: #0f0c29; padding: 4px; border-radius: 4px;");
+    console.log("%c>>> Contact: anuragpareek@openfrontierlabs.tech | Studio: https://openfrontierlabs.tech", "color: #fff; font-size: 12px; background: #0f0c29; padding: 4px; border-radius: 4px;");
 })();
 
 // 2. Predictive Prefetching (Zero-latency Page Loads)
@@ -455,10 +462,10 @@ window.downloadVCard = function() {
 VERSION:3.0
 N:Pareek;Anurag;;;
 FN:Anurag Pareek
-TITLE:Data Analyst & Developer
-EMAIL:anuragpareek016@gmail.com
-URL:https://krsna016.github.io/my-portfolio
-NOTE:Ready to Innovate - Python, SQL, JS
+TITLE:Founder & Principal Systems Engineer — OpenFrontier Labs
+EMAIL:anuragpareek@openfrontierlabs.tech
+URL:https://anurag.openfrontierlabs.tech
+NOTE:AI Automation, FastAPI, Postgres RLS, Power BI & Edge CV — https://openfrontierlabs.tech
 END:VCARD`;
     
     const blob = new Blob([vcard], { type: 'text/vcard' });
@@ -480,14 +487,21 @@ END:VCARD`;
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Anurag Pareek",
-        "jobTitle": "Data Analyst & Developer",
+        "jobTitle": "Founder & Principal Systems Engineer",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "OpenFrontier Labs",
+            "url": "https://openfrontierlabs.tech/"
+        },
         "url": window.location.origin,
-        "email": "anuragpareek016@gmail.com",
+        "email": "anuragpareek@openfrontierlabs.tech",
         "sameAs": [
-            "https://github.com/krsna016",
-            "https://linkedin.com/in/anurag-pareek"
+            "https://openfrontierlabs.tech/",
+            "https://github.com/anuragpareek016",
+            "https://www.linkedin.com/in/anuragpareek016",
+            "https://www.linkedin.com/company/openfrontier-labs/"
         ],
-        "knowsAbout": ["Python", "SQL", "Data Analysis", "Machine Learning", "Web Development"]
+        "knowsAbout": ["Python", "FastAPI", "PostgreSQL RLS", "Production RAG", "Power BI", "Tableau", "Edge Computer Vision"]
     };
     
     const script = document.createElement('script');

@@ -13,7 +13,7 @@
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
-    <meta name="description" content="Portfolio of Anurag Pareek, Teacher at GLA University.">
+    <meta name="description" content="Personal portfolio of Anurag Pareek, Founder of OpenFrontier Labs — AI Automation, FastAPI, PostgreSQL RLS, Power BI DAX, and Edge Computer Vision.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap">
@@ -22,25 +22,26 @@
     </style>
     <link rel="stylesheet" href="assets/css/core/style.css?v=1494">
     <link rel="stylesheet" href="assets/css/features/intense_pack.css?v=1494">
-    <link rel="canonical" href="https://anuragpareek016.engineer/" />
+    <link rel="canonical" href="https://anurag.openfrontierlabs.tech/" />
     <!-- Placeholder for FontAwesome -->
     <!-- Using a CDN for icons since I can't guarantee local setup -->
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="preload" as="image" href="assets/images/profile.webp">
+    <link rel="icon" type="image/webp" href="assets/images/profile.webp">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Intensive Metadata Hacks -->
+    <!-- OpenGraph / Structured SEO -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://anuragpareek016.engineer/">
-    <meta property="og:title" content="Anurag Pareek - Data Analyst & Developer">
-    <meta property="og:description" content="Data Analyst with hands-on experience in data cleaning, analysis, and visualization using Excel, SQL, Power BI, and Python.">
-    <meta property="og:image" content="https://anuragpareek016.engineer/assets/images/profile.webp">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://anuragpareek016.engineer/">
-    <meta property="twitter:title" content="Anurag Pareek - Data Analyst & Developer">
-    <meta property="twitter:description" content="Data Analyst with hands-on experience in data cleaning, analysis, and visualization using Excel, SQL, Power BI, and Python.">
-    <meta property="twitter:image" content="https://anuragpareek016.engineer/assets/images/profile.webp">
+    <meta property="og:url" content="https://anurag.openfrontierlabs.tech/">
+    <meta property="og:title" content="Anurag Pareek — AI Systems, Data Pipelines &amp; OpenFrontier Labs">
+    <meta property="og:description" content="Founder of OpenFrontier Labs. Building deterministic Python/FastAPI AI automations, 400x PDF pipelines, Postgres RLS backends, Power BI DAX suites, and Edge CV.">
+    <meta property="og:image" content="https://anurag.openfrontierlabs.tech/assets/images/profile.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://anurag.openfrontierlabs.tech/">
+    <meta name="twitter:title" content="Anurag Pareek — AI Systems, Data Pipelines &amp; OpenFrontier Labs">
+    <meta name="twitter:description" content="Founder of OpenFrontier Labs — FastAPI, PostgreSQL RLS, RAG, Power BI &amp; Edge Computer Vision.">
+    <meta name="twitter:image" content="https://anurag.openfrontierlabs.tech/assets/images/profile.webp">
 
     <!-- JSON-LD Structured Data for SEO -->
     <script type="application/ld+json">
@@ -48,12 +49,18 @@
       "@context": "https://schema.org/",
       "@type": "Person",
       "name": "Anurag Pareek",
-      "url": "https://anuragpareek016.engineer/",
-      "image": "https://anuragpareek016.engineer/assets/images/profile.webp",
-      "jobTitle": "Data Analyst & Developer",
+      "url": "https://anurag.openfrontierlabs.tech/",
+      "image": "https://anurag.openfrontierlabs.tech/assets/images/profile.webp",
+      "jobTitle": "Founder & Principal Systems Engineer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "OpenFrontier Labs",
+        "url": "https://openfrontierlabs.tech/"
+      },
       "sameAs": [
+        "https://openfrontierlabs.tech/",
         "https://www.linkedin.com/in/anuragpareek016",
-        "https://github.com/krsna016"
+        "https://github.com/anuragpareek016"
       ]
     }
     </script>
@@ -62,338 +69,6 @@
 </head>
 
 <body>
-    <!-- ═══════════════════════════════════════════════════════ -->
-    <!-- MOBILE WALL — Fully locks mobile users (< 768px)       -->
-    <!-- ═══════════════════════════════════════════════════════ -->
-    <style>
-        @media (max-width: 767px) {
-            body { overflow: hidden !important; height: 100dvh !important; }
-            body > *:not(#mobile-splash):not(style) { display: none !important; }
-        }
-        #mobile-splash {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            height: 100dvh; /* Dynamic viewport height — avoids mobile browser chrome gap */
-            z-index: 2147483647;
-            background: #030712;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            text-align: center;
-            padding: env(safe-area-inset-top, 48px) 1.8rem env(safe-area-inset-bottom, 32px);
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Outfit', sans-serif;
-            overflow: hidden;
-            -webkit-user-select: none;
-            user-select: none;
-        }
-        @media (max-width: 767px) {
-            #mobile-splash { display: flex !important; }
-        }
-
-        /* ── Ambient Orbs ────────────────────────────── */
-        #mob-orb1, #mob-orb2, #mob-orb3 {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        #mob-orb1 {
-            top: -120px; left: -80px;
-            width: 320px; height: 320px;
-            background: radial-gradient(circle, rgba(0,255,102,0.13) 0%, transparent 65%);
-            animation: orb-float 6s ease-in-out infinite alternate;
-        }
-        #mob-orb2 {
-            bottom: -100px; right: -80px;
-            width: 280px; height: 280px;
-            background: radial-gradient(circle, rgba(0,160,255,0.10) 0%, transparent 65%);
-            animation: orb-float 8s ease-in-out infinite alternate-reverse;
-        }
-        #mob-orb3 {
-            top: 40%; left: -60px;
-            width: 160px; height: 160px;
-            background: radial-gradient(circle, rgba(120,0,255,0.07) 0%, transparent 65%);
-            animation: orb-float 5s ease-in-out infinite;
-        }
-        @keyframes orb-float {
-            from { transform: translate(0, 0) scale(1); }
-            to   { transform: translate(20px, 15px) scale(1.15); }
-        }
-
-        /* ── Top section (logo + badge) ─────────────── */
-        #mob-top {
-            position: relative; z-index: 2;
-            display: flex; flex-direction: column; align-items: center;
-            padding-top: 12px;
-            animation: mob-spring 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
-        .mob-status-bar {
-            display: flex; align-items: center; gap: 6px;
-            margin-bottom: 1.5rem;
-        }
-        .mob-status-dot {
-            width: 8px; height: 8px; border-radius: 50%;
-            background: #00ff66;
-            box-shadow: 0 0 8px #00ff66;
-            animation: pulse-glow 2s ease-in-out infinite;
-        }
-        .mob-status-text {
-            font-size: 0.65rem; font-weight: 600;
-            letter-spacing: 2px; text-transform: uppercase;
-            color: rgba(255,255,255,0.35);
-        }
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 6px #00ff66; opacity: 1; }
-            50%       { box-shadow: 0 0 16px #00ff66, 0 0 30px rgba(0,255,102,0.4); opacity: 0.7; }
-        }
-        .mob-logo {
-            font-size: 3.2rem; font-weight: 900;
-            color: #00ff66; letter-spacing: -2px;
-            line-height: 1; margin-bottom: 0.5rem;
-        }
-        .mob-logo span { color: #fff; }
-        .mob-name {
-            font-size: 0.75rem; font-weight: 500;
-            color: rgba(255,255,255,0.4);
-            letter-spacing: 3px; text-transform: uppercase;
-        }
-
-        /* ── Center section ─────────────────────────── */
-        #mob-center {
-            position: relative; z-index: 2;
-            display: flex; flex-direction: column; align-items: center;
-            animation: mob-spring 0.7s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
-        .mob-icon-ring {
-            width: 104px; height: 104px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(0,255,102,0.15);
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 1.8rem;
-            position: relative;
-            /* No rotation on the ring itself — keeps SVG icon upright */
-        }
-        .mob-icon-ring::before {
-            content: '';
-            position: absolute; inset: -1px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, transparent 0%, #00ff66 10%, transparent 20%);
-            animation: ring-rotate 3s linear infinite;
-            opacity: 0.6;
-        }
-        .mob-icon-ring::after {
-            content: '';
-            position: absolute; inset: 6px;
-            border-radius: 50%;
-            background: rgba(0,255,102,0.05);
-        }
-        @keyframes ring-rotate {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(360deg); }
-        }
-        .mob-icon-emoji {
-            position: relative; z-index: 1;
-            display: flex; align-items: center; justify-content: center;
-            animation: icon-breathe 3s ease-in-out infinite;
-        }
-        @keyframes icon-breathe {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50%       { transform: scale(1.06); opacity: 1; }
-        }
-        .mob-title {
-            font-size: 1.7rem; font-weight: 700;
-            color: #fff; line-height: 1.3;
-            margin-bottom: 0.9rem;
-            letter-spacing: -0.5px;
-        }
-        .mob-title span { color: #00ff66; }
-        .mob-desc {
-            font-size: 0.87rem;
-            color: rgba(255,255,255,0.45);
-            line-height: 1.8;
-            max-width: 280px;
-        }
-
-        /* ── Bottom section (socials + footer) ──────── */
-        #mob-bottom {
-            position: relative; z-index: 2;
-            display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
-            animation: mob-spring 0.7s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
-        .mob-connect-label {
-            font-size: 0.6rem; font-weight: 700;
-            letter-spacing: 2.5px; text-transform: uppercase;
-            color: rgba(255,255,255,0.2);
-        }
-        .mob-socials {
-            display: flex; gap: 1rem; justify-content: center;
-        }
-        .mob-socials a {
-            display: flex; align-items: center; justify-content: center;
-            width: 52px; height: 52px;
-            border-radius: 16px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            color: rgba(255,255,255,0.5);
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-            /* Smooth touch transitions */
-            transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Ripple layer */
-        .mob-socials a::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: rgba(0,255,102,0.15);
-            transform: scale(0);
-            border-radius: inherit;
-            transition: transform 0.3s ease;
-        }
-        .mob-socials a:active::before { transform: scale(1); }
-        .mob-socials a:active {
-            transform: scale(0.92);
-            background: rgba(0,255,102,0.1) !important;
-            border-color: rgba(0,255,102,0.4) !important;
-            color: #00ff66 !important;
-        }
-        /* Touch hover (for desktop preview) */
-        @media (hover: hover) {
-            .mob-socials a:hover {
-                background: rgba(0,255,102,0.08);
-                border-color: rgba(0,255,102,0.3);
-                color: #00ff66;
-                transform: translateY(-3px);
-            }
-        }
-
-        .mob-footer-text {
-            font-size: 0.6rem;
-            color: rgba(255,255,255,0.15);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        /* ── Entrance animation ──────────────────────── */
-        @keyframes mob-spring {
-            from { opacity: 0; transform: translateY(24px) scale(0.97); }
-            to   { opacity: 1; transform: translateY(0) scale(1); }
-        }
-    </style>
-
-    <div id="mobile-splash">
-        <!-- Ambient background -->
-        <div id="mob-orb1"></div>
-        <div id="mob-orb2"></div>
-        <div id="mob-orb3"></div>
-
-        <!-- Top: Logo -->
-        <div id="mob-top">
-            <div class="mob-status-bar">
-                <div class="mob-status-dot"></div>
-                <span class="mob-status-text">Portfolio Active</span>
-            </div>
-            <div class="mob-logo">AP<span>.</span></div>
-            <div class="mob-name">Anurag Pareek</div>
-        </div>
-
-        <!-- Center: Main message -->
-        <div id="mob-center">
-            <div class="mob-icon-ring">
-                <div class="mob-icon-emoji">
-                    <!-- Desktop + Mobile SVG icon -->
-                    <svg width="44" height="44" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Monitor -->
-                        <rect x="2" y="6" width="36" height="24" rx="3" stroke="#00ff66" stroke-width="2.2" fill="none"/>
-                        <line x1="2" y1="26" x2="38" y2="26" stroke="#00ff66" stroke-width="2.2"/>
-                        <line x1="14" y1="34" x2="26" y2="34" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"/>
-                        <line x1="20" y1="30" x2="20" y2="34" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"/>
-                        <!-- Phone -->
-                        <rect x="38" y="22" width="16" height="28" rx="3" stroke="#ffffff" stroke-width="2" fill="rgba(0,255,102,0.08)"/>
-                        <circle cx="46" cy="46" r="1.5" fill="#ffffff" opacity="0.6"/>
-                        <line x1="41" y1="27" x2="51" y2="27" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="mob-title">Mobile Experience<br><span>Coming Soon</span></div>
-            <div class="mob-desc">A dedicated mobile site is being crafted for you. Best explored on desktop for now.</div>
-        </div>
-
-        <!-- Bottom: Social links + footer -->
-        <div id="mob-bottom">
-            <div class="mob-connect-label">Connect with me</div>
-            <div class="mob-socials">
-                <a href="https://github.com/krsna016" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                </a>
-                <a href="https://linkedin.com/in/anuragpareek016" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="mailto:anuragpareek016@gmail.com" title="Email" aria-label="Email">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-                </a>
-            </div>
-            <div class="mob-footer-text">Desktop Optimized &nbsp;·&nbsp; Mobile Coming Soon</div>
-        </div>
-    </div>
-    <!-- ═══════════════════════════════════════════════════════ -->
-
-    <!-- MOBILE WALL ENFORCER — Survives "Request Desktop Site" -->
-    <script>
-    (function() {
-        // Detect mobile via User Agent (persists even in desktop view mode)
-        var ua = navigator.userAgent || navigator.vendor || window.opera;
-        var isMobileUA = /android|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile|tablet|silk|kindle/i.test(ua);
-        // Secondary check: touch capability (also survives desktop view toggle)
-        var isTouch = navigator.maxTouchPoints > 1 || 'ontouchstart' in window;
-        // Screen-size check as tertiary fallback
-        var isSmallScreen = screen.width < 900;
-
-        var isMobile = isMobileUA || (isTouch && isSmallScreen);
-
-        if (isMobile) {
-            var splash = document.getElementById('mobile-splash');
-
-            // Force display the splash
-            if (splash) {
-                splash.style.cssText = [
-                    'display:flex!important',
-                    'position:fixed!important',
-                    'top:0!important', 'left:0!important',
-                    'width:100%!important', 'height:100%!important',
-                    'z-index:2147483647!important'
-                ].join(';');
-            }
-
-            // Lock the root document from scrolling
-            document.documentElement.style.cssText += ';overflow:hidden!important;height:100%!important;';
-            document.body.style.cssText += ';overflow:hidden!important;height:100%!important;pointer-events:none!important;';
-
-            // Allow pointer events only inside the splash
-            if (splash) splash.style.pointerEvents = 'auto';
-
-            // Block touchmove (prevents pull-to-refresh and scroll)
-            document.addEventListener('touchmove', function(e) { e.preventDefault(); }, { passive: false });
-
-            // Re-enforce every 500ms in case browser tries to override
-            setInterval(function() {
-                document.documentElement.style.overflow = 'hidden';
-                document.body.style.overflow = 'hidden';
-                if (splash && splash.style.display !== 'flex') {
-                    splash.style.display = 'flex';
-                }
-            }, 500);
-
-            // Block keyboard shortcuts and back-navigation tricks
-            document.addEventListener('keydown', function(e) { e.preventDefault(); });
-        }
-    })();
-    </script>
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <div class="background-glow"></div>
 
 
@@ -407,7 +82,7 @@
 
     <nav class="navbar">
         <div class="logo-container">
-            <a class='logo' href='/' aria-label="Anurag Pareek Home">AP<span class="logo-dot">.</span></a>
+            <a class='logo' href='index.html' aria-label="Anurag Pareek Home">AP<span class="logo-dot">.</span></a>
             <div id="welcome-card" class="glass">
                 <span class="welcome-text"></span>
             </div>
@@ -419,6 +94,7 @@
             <li><a href="games.html">Arcade</a></li>
             <li><a href="articles.html">Blog & Articles</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://openfrontierlabs.tech" style="color:#00ff66 !important;">Studio ↗</a></li>
         </ul>
         <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
             <div class="line"></div>
@@ -431,13 +107,11 @@
         <div class="hero-content fade-in-up">
             <span class="greeting">Hello, I'm</span>
             <h1 id="typing-text" aria-label="Anurag Pareek" role="status" aria-live="polite">&nbsp;</h1>
-            <h2 class="subtitle">Aspiring <span class="highlight">Data Analyst</span></h2>
-            <p class="hero-text">Data Analyst with hands-on experience in data cleaning, analysis, and visualization
-                using Excel, SQL, Power BI, and Python. Proven ability to transform raw data into meaningful insights
-                through interactive dashboards and analytical reports. Strong foundation in problem-solving, data
-                storytelling, and business-focused analysis, with a passion for driving data-driven decision making.</p>
+            <h2 class="subtitle"><span class="highlight">AI Automation, FastAPI &amp; Data Systems Engineer</span></h2>
+            <p class="hero-text">Founder at <a href="https://openfrontierlabs.tech" style="color:#00ff66; text-decoration:underline;">OpenFrontier Labs</a>. I build deterministic Python/FastAPI AI workflows, 400x-throughput financial PDF extraction pipelines with PostgreSQL RLS, interactive Power BI DAX suites, and offline Edge Computer Vision systems.</p>
             <div class="cta-buttons">
-                <a class='btn primary' href='/contact'>Get in Touch</a>
+                <a class='btn primary' href='https://openfrontierlabs.tech/#contact'>Hire via OpenFrontier Labs ↗</a>
+                <a class='btn secondary' href='contact.html'>Contact Anurag</a>
                 <button type="button" class="btn secondary" id="hero-cli-trigger" aria-label="Toggle developer command line interface" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;"><i class="fa-solid fa-terminal" style="color:#00d2ff;"></i> CLI (~)</button>
                 <button type="button" class="btn secondary" onclick="downloadVCard()" title="Download vCard to your phone contacts" aria-label="Download Anurag Pareek's vCard contact card" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;"><i class="fa-regular fa-address-card" style="color:#2ed573;"></i> Save Contact</button>
             </div>
@@ -512,9 +186,9 @@
                             <p>Harvard CS50 Python, Postman API Fundamentals, and Introduction to Data Science.</p>
                         </div>
                         <div class="about-card glass scroll-reveal delay-200">
-                            <i class="fa-solid fa-heart icon"></i>
-                            <h3>Interests</h3>
-                            <p>Enjoy editing, reading, coding, and exploring AI-driven solutions.</p>
+                            <i class="fa-solid fa-terminal icon"></i>
+                            <h3>OpenFrontier Labs</h3>
+                            <p>Engineering AI automation, FastAPI RAG microservices, financial PDF intelligence &amp; Power BI suites at <a href="https://openfrontierlabs.tech" style="color:#00ff66; text-decoration:underline;">openfrontierlabs.tech</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -526,7 +200,7 @@
         <div class="container">
             <div class="pinned-section-wrapper">
                 <div class="pinned-heading">
-                    <h2 class="section-title">Internship Experience</h2>
+                    <h2 class="section-title">Experience &amp; Studio</h2>
                 </div>
                 <div class="section-content">
                     <div class="timeline" id="experience-container">
@@ -571,11 +245,12 @@
 
     <footer>
         <div class="footer-socials">
-            <a href="#" class="secure-contact" data-contact="YW51cmFnMDIwNDE2QGdtYWlsLmNvbQ==" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://openfrontierlabs.tech" aria-label="OpenFrontier Labs" title="OpenFrontier Labs"><i class="fa-solid fa-terminal"></i></a>
             <a href="https://www.linkedin.com/in/anuragpareek016" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/krsna016" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
-        <p>&copy; 2025 Anurag Pareek. All rights reserved.</p>
+        <p>&copy; 2026 Anurag Pareek · OpenFrontier Labs. All rights reserved.</p>
     </footer>
 
     <script src="assets/js/data/experience_data.js?v=1494" defer></script>
@@ -602,18 +277,20 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Anurag Pareek",
-      "url": "https://krsna016.github.io/my-portfolio/",
-      "image": "https://krsna016.github.io/my-portfolio/assets/images/profile.webp",
-      "jobTitle": "Data Analyst & Software Developer",
+      "url": "https://anurag.openfrontierlabs.tech/",
+      "image": "https://anurag.openfrontierlabs.tech/assets/images/profile.webp",
+      "jobTitle": "Founder & Principal Systems Engineer",
       "worksFor": {
         "@type": "Organization",
-        "name": "GLA University"
+        "name": "OpenFrontier Labs",
+        "url": "https://openfrontierlabs.tech/"
       },
       "sameAs": [
+        "https://openfrontierlabs.tech/",
         "https://www.linkedin.com/in/anuragpareek016",
-        "https://github.com/krsna016"
+        "https://github.com/anuragpareek016"
       ],
-      "description": "Data Analyst with hands-on experience in data cleaning, analysis, and visualization using Excel, SQL, Power BI, and Python."
+      "description": "Founder of OpenFrontier Labs — AI Automation, FastAPI, PostgreSQL RLS, Power BI DAX, and Edge Computer Vision."
     }
     </script>
 </body>

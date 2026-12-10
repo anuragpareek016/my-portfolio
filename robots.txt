@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anuragpareek016.engineer/sitemap.xml
+Sitemap: https://anurag.openfrontierlabs.tech/sitemap.xml

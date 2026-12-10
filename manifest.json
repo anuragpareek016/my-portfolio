@@ -1,11 +1,11 @@
 {
-  "name": "Anurag Pareek Portfolio",
-  "short_name": "AP Portfolio",
-  "description": "Portfolio of Anurag Pareek, Data Analyst and Developer.",
-  "start_url": "/",
+  "name": "Anurag Pareek — AI & Data Systems Portfolio",
+  "short_name": "Anurag Pareek",
+  "description": "Founder of OpenFrontier Labs — AI Automation, FastAPI Microservices, Financial Data Pipelines, and Full-Stack Systems.",
+  "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#0f0c29",
-  "theme_color": "#0f0c29",
+  "background_color": "#030712",
+  "theme_color": "#030712",
   "icons": [
     {
       "src": "/assets/images/profile.webp",

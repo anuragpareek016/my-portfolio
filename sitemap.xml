@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://anuragpareek016.engineer/</loc>
-        <lastmod>2026-07-05</lastmod>
-        <changefreq>monthly</changefreq>
+        <loc>https://anurag.openfrontierlabs.tech/</loc>
+        <lastmod>2026-12-10</lastmod>
+        <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://anuragpareek016.engineer/resume</loc>
-        <lastmod>2026-07-05</lastmod>
+        <loc>https://anurag.openfrontierlabs.tech/resume.html</loc>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://anuragpareek016.engineer/articles</loc>
-        <lastmod>2026-07-05</lastmod>
+        <loc>https://anurag.openfrontierlabs.tech/articles.html</loc>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://anuragpareek016.engineer/certificates</loc>
-        <lastmod>2026-07-05</lastmod>
+        <loc>https://anurag.openfrontierlabs.tech/certificates.html</loc>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://anuragpareek016.engineer/games</loc>
-        <lastmod>2026-07-05</lastmod>
+        <loc>https://anurag.openfrontierlabs.tech/games.html</loc>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
     </url>
     <url>
-        <loc>https://anuragpareek016.engineer/contact</loc>
-        <lastmod>2026-07-05</lastmod>
+        <loc>https://anurag.openfrontierlabs.tech/contact.html</loc>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>

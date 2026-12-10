@@ -36,11 +36,11 @@ function initQuakeTerm() {
         </div>
         <div class="term-body" id="term-body">
             <div class="term-output">
-                <div>Welcome to Anurag Pareek's Root CLI [v2.5.0-agentic]</div>
-                <div style="color: #c8d6e5;">Type <span style="color: #00d2ff;">help</span> to see available system commands.</div>
+                <div>Welcome to Anurag Pareek's OpenFrontier Root CLI [v3.0-studio]</div>
+                <div style="color: #c8d6e5;">Type <span style="color: #00d2ff;">help</span> or <span style="color: #00ff66;">studio</span> to explore OpenFrontier Labs &amp; system commands.</div>
             </div>
             <div class="term-input-row">
-                <span class="term-prompt">anurag@engineer:~$</span>
+                <span class="term-prompt">anurag@openfrontier:~$</span>
                 <input type="text" id="term-input" class="term-input" autocomplete="off" spellcheck="false" autofocus>
             </div>
         </div>
@@ -182,18 +182,19 @@ function initQuakeTerm() {
 
             if (cmd !== '') cmdHistory.push(raw);
 
-            printOut(`<span style="color: #6c5ce7;">anurag@engineer:~$</span> ${escapeHTML(raw)}`);
+            printOut(`<span style="color: #6c5ce7;">anurag@openfrontier:~$</span> ${escapeHTML(raw)}`);
 
             if (cmd === 'help') {
                 printOut(`
-                    <div style="color:#e1e1e6; margin-bottom:6px;"><strong>⚡ ANURAG'S AGENTIC ROOT CLI (32 INTENSE COMMANDS)</strong></div>
+                    <div style="color:#e1e1e6; margin-bottom:6px;"><strong>⚡ ANURAG'S AGENTIC ROOT CLI (OPENFRONTIER LABS)</strong></div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px; font-size: 0.8rem;">
                         <div><b style="color:#00d2ff;">help</b> : Show this command index</div>
-                        <div><b style="color:#00d2ff;">cat resume</b> : Executive summary & education</div>
-                        <div><b style="color:#00d2ff;">skills</b> : Data analytics & AI tech stack</div>
-                        <div><b style="color:#00d2ff;">projects</b> : Featured engineering projects</div>
-                        <div><b style="color:#00d2ff;">ping anurag</b> : Live response latency test</div>
-                        <div><b style="color:#2ed573;">sudo hire</b> : Instant contact redirect + celebration</div>
+                        <div><b style="color:#00ff66;">studio</b> : Launch OpenFrontier Labs studio (openfrontierlabs.tech)</div>
+                        <div><b style="color:#00d2ff;">cat resume</b> : Executive summary &amp; education</div>
+                        <div><b style="color:#00d2ff;">skills</b> : AI automation, FastAPI &amp; data stack</div>
+                        <div><b style="color:#00d2ff;">projects</b> : Verified GitHub &amp; Vercel systems</div>
+                        <div><b style="color:#00d2ff;">ping studio</b> : Live studio telemetry latency check</div>
+                        <div><b style="color:#2ed573;">sudo hire</b> : Instant audit &amp; contact scheduler</div>
                         <div><b style="color:#ff5f56;">clear</b> : Clear terminal console output</div>
                         <div><b style="color:#00ff66;">matrix</b> : Launch digital rain simulation</div>
                         <div><b style="color:#ff007f;">cyberpunk</b> : Switch theme to Neon Pink</div>
@@ -222,33 +223,37 @@ function initQuakeTerm() {
                         <div><b style="color:#ff5f56;">rm -rf /</b> : Test quantum fault shields</div>
                     </div>
                 `);
+            } else if (cmd === 'studio' || cmd === 'openfrontier') {
+                printOut(`<strong style="color:#00ff66;">Opening OpenFrontier Labs Studio -> https://openfrontierlabs.tech</strong>`);
+                setTimeout(() => { window.open('https://openfrontierlabs.tech', '_blank', 'noopener,noreferrer'); }, 400);
             } else if (cmd === 'cat resume' || cmd === 'resume') {
                 printOut(`
                     <div style="color: #e1e1e6; border-left: 2px solid #00d2ff; padding-left: 10px;">
-                        <strong>ANURAG PAREEK</strong> - Staff Data Analyst & Software Developer<br>
-                        🎓 Education: B.Tech at GLA University (AI & Data Systems)<br>
-                        📜 Certs: Harvard CS50P, Postman API Fundamentals<br>
-                        💡 Focus: Interactive Dashboards, Python Automation, Distributed Web Systems
+                        <strong>ANURAG PAREEK</strong> — Founder &amp; Principal Systems Engineer (OpenFrontier Labs)<br>
+                        🎓 Education: B.Tech CSE, GLA University (2022–2026)<br>
+                        📜 Certs: Harvard CS50P, Postman API Student Expert, TCS Virtual Internships<br>
+                        💡 Focus: FastAPI RAG, 400x PDF Extraction, PostgreSQL RLS, Power BI DAX, Edge YOLO
                     </div>
                 `);
             } else if (cmd === 'skills') {
                 printOut(`
                     <div style="color: #00ff66;">
-                        [Python] [SQL / MySQL / Postgres] [Power BI] [Advanced Excel] [Tableau]<br>
-                        [JavaScript / HTML5 / CSS3] [Git / GitHub] [REST APIs / JSON] [Scikit-Learn]
+                        [Python] [FastAPI] [PostgreSQL RLS] [Power BI DAX] [Tableau LOD]<br>
+                        [Docker / GCP Cloud Run] [YOLOv8 / ONNX] [React + Vite] [Flutter DDD] [Git / GitHub]
                     </div>
                 `);
             } else if (cmd === 'projects') {
                 printOut(`
                     <div style="color: #c8d6e5;">
-                        1. 📊 Interactive Agentic Portfolio & Blog Platform<br>
-                        2. 🦖 Chrome T-Rex & Retro Arcade Physics Engine<br>
-                        3. 📈 Financial Data Analytics & Forecasting Dashboard
+                        1. 💳 <b style="color:#00ff66;">Fintura</b> — 400x PDF Parsing + Postgres RLS (fintura-eight.vercel.app)<br>
+                        2. 🧠 <b style="color:#00d2ff;">Gita AI API</b> — Semantic Vector Search &amp; RAG (&lt;300ms Cloud Run)<br>
+                        3. 📦 <b style="color:#00ff66;">Logistics Vision AI</b> — Offline Edge YOLO (-40% audit errors)<br>
+                        4. 📖 <b style="color:#00d2ff;">FlipBook Reader</b> — Native 3D GPU PDF Reader (macOS / Windows)
                     </div>
                 `);
             } else if (cmd.startsWith('ping')) {
-                printOut(`PING anuragpareek016.engineer (127.0.0.1): 56 data bytes...`);
-                setTimeout(() => printOut(`64 bytes from anurag: icmp_seq=0 ttl=64 time=0.12 ms <strong style="color:#2ed573;">[ONLINE & READY TO BUILD]</strong>`), 300);
+                printOut(`PING openfrontierlabs.tech (185.199.108.153): 56 data bytes...`);
+                setTimeout(() => printOut(`64 bytes from studio-node: icmp_seq=0 ttl=64 time=0.12 ms <strong style="color:#2ed573;">[ONLINE &amp; US/UK/EU OVERLAP READY]</strong>`), 300);
             } else if (cmd === 'sudo hire' || cmd === 'hire') {
                 printOut(`<strong style="color: #2ed573;">🎉 ROOT ACCESS GRANTED: Redirecting to contact scheduler...</strong>`);
                 if (window.CyberSound) window.CyberSound.playSuccess();
@@ -301,9 +306,10 @@ function initQuakeTerm() {
 / /  \\\\ \\\\
 </pre>
 <div>
-<strong style="color:#00d2ff;">anurag@engineer-node</strong><br>
+<strong style="color:#00d2ff;">anurag@openfrontier-node</strong><br>
 --------------------<br>
-<b style="color:#6c5ce7;">OS</b>: AnuragOS v2.5 64-bit<br>
+<b style="color:#6c5ce7;">Studio</b>: OpenFrontier Labs (openfrontierlabs.tech)<br>
+<b style="color:#6c5ce7;">OS</b>: AnuragOS v3.0 64-bit<br>
 <b style="color:#6c5ce7;">Kernel</b>: Neural-Engine-ARM64<br>
 <b style="color:#6c5ce7;">Shell</b>: zsh 5.9 (agentic)<br>
 <b style="color:#6c5ce7;">Uptime</b>: 99.999% SLA Guaranteed<br>
@@ -324,7 +330,7 @@ function initQuakeTerm() {
                     <div style="color:#6c5ce7;">Executing: <code>SELECT role, impact, status FROM staff_engineers WHERE name = 'Anurag';</code></div>
                     <table style="width:100%; text-align:left; margin-top:4px; border-collapse:collapse; font-size:0.8rem; color:#e1e1e6;">
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:#00d2ff;"><th>role</th><th>impact</th><th>status</th></tr>
-                        <tr><td>Data Analyst</td><td>MAXIMUM (10x)</td><td style="color:#2ed573;">AVAILABLE</td></tr>
+                        <tr><td>Principal Systems Engineer</td><td>OpenFrontier Labs (400x PDF / &lt;300ms RAG)</td><td style="color:#2ed573;">AVAILABLE</td></tr>
                     </table>
                 `);
             } else if (cmd === 'arcade' || cmd === 'snake') {
@@ -340,7 +346,7 @@ function initQuakeTerm() {
                 const q = quotes[Math.floor(Math.random()*quotes.length)];
                 printOut(`<div style="color:#2ed573;">💡 <i>"${q}"</i></div>`);
             } else if (cmd === 'whoami') {
-                printOut(`<strong style="color:#00d2ff;">anurag_pareek : Staff Data Analyst & AI Architect [Superuser Privilege]</strong>`);
+                printOut(`<strong style="color:#00d2ff;">anurag_pareek : Founder &amp; Principal Systems Engineer at OpenFrontier Labs</strong>`);
             } else if (cmd === 'uname -a') {
                 printOut(`Darwin Anurag-MacBook-Pro.local 24.0.0 Darwin Kernel Version 24.0.0: root:agentic-cpu arm64`);
             } else if (cmd === 'uptime') {

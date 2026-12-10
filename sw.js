@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ap-portfolio-v1483-god-mode';
+const CACHE_NAME = 'ap-portfolio-v2026-openfrontier';
 
 const PRECACHE_ASSETS = [
     '/',

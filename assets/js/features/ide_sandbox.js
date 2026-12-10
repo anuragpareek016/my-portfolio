@@ -23,13 +23,13 @@ function initIDESandbox() {
             </button>
         </div>
         <div class="ide-code-area">
-            <div style="color: #6c5ce7; margin-bottom: 6px;">// Edit properties below & click Run Code!</div>
+            <div style="color: #6c5ce7; margin-bottom: 6px;">// Edit properties below &amp; click Run Code!</div>
             <textarea id="ide-code-editor" class="ide-textarea" spellcheck="false">const Anurag = {
-    role: "Data Analyst",
-    techFocus: "Python & SQL",
-    status: "Ready to Innovate"
+    role: "AI &amp; Data Systems Engineer",
+    studio: "OpenFrontier Labs",
+    stack: "FastAPI · Postgres RLS · Power BI"
 };</textarea>
-            <div id="ide-status-msg" style="font-size: 0.78rem; color: #8c7ae6; margin-top: 6px; min-height: 16px;">▶ Console ready. Try changing role to "AI Engineer"</div>
+            <div id="ide-status-msg" style="font-size: 0.78rem; color: #8c7ae6; margin-top: 6px; min-height: 16px;">▶ Console ready. Edit &amp; click Run Code to update hero UI.</div>
         </div>
     `;
 
@@ -47,20 +47,26 @@ function initIDESandbox() {
     runBtn.onclick = () => {
         const code = editor.value;
         try {
-            // Extract role and focus using regex for safety (avoiding raw eval if possible)
             const roleMatch = code.match(/role:\s*["']([^"']+)["']/);
-            const techMatch = code.match(/techFocus:\s*["']([^"']+)["']/);
+            const stackMatch = code.match(/stack:\s*["']([^"']+)["']/);
 
-            const newRole = roleMatch ? roleMatch[1] : "Data Analyst";
-            const newTech = techMatch ? techMatch[1] : "Data Science";
+            const newRole = roleMatch ? roleMatch[1] : "AI & Data Systems Engineer";
+            const newStack = stackMatch ? stackMatch[1] : "FastAPI · Postgres RLS";
 
             if (subtitle) {
-                subtitle.innerHTML = `Aspiring <span class="highlight" style="color:#00ff66;">${newRole}</span> (${newTech})`;
+                const highlightSpan = document.createElement('span');
+                highlightSpan.className = 'highlight';
+                highlightSpan.style.color = '#00ff66';
+                highlightSpan.textContent = newRole;
+
+                subtitle.innerHTML = '';
+                subtitle.appendChild(highlightSpan);
+                subtitle.appendChild(document.createTextNode(` (${newStack})`));
             }
 
-            statusMsg.innerHTML = `<span style="color:#2ed573;">✓ Successfully executed! DOM updated.</span>`;
+            statusMsg.innerHTML = `<span style="color:#2ed573;">✓ Executed safely! Hero role updated.</span>`;
             if (window.CyberSound) window.CyberSound.playSuccess();
-        } catch(e) {
+        } catch (e) {
             statusMsg.innerHTML = `<span style="color:#e74c3c;">SyntaxError: check string quotes</span>`;
         }
     };

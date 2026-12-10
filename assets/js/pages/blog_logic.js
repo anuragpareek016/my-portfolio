@@ -385,11 +385,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // Check Auth Status
+    // Check Auth Status (skip API call on static hosts without local backend)
     async function checkAuth() {
         const token = localStorage.getItem('adminToken');
-        if (!token) return false;
-        
+        const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        if (!token || !isLocalDev) return false;
+
         try {
             const res = await fetch('/api/check-auth', {
                 headers: { 'Authorization': `Bearer ${token}` }
@@ -481,23 +482,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (!useOptimistic) {
             try {
-                let res = await fetch('/api/data?t=' + Date.now()).catch(() => null);
-                if (res && res.ok) {
-                    const data = await res.json();
-                    blogPosts = data.posts || [];
-                    blogCategories = data.categories || [];
-                } else {
-                    await new Promise(resolve => {
-                        const script = document.createElement('script');
-                        script.src = 'assets/js/data/blog_data.js?t=' + Date.now();
-                        script.onload = resolve;
-                        script.onerror = resolve;
-                        document.head.appendChild(script);
-                    });
-                    if (typeof blogData !== 'undefined') {
-                        blogPosts = blogData.posts || [];
-                        blogCategories = blogData.categories || [];
-                    }
+                await new Promise(resolve => {
+                    const script = document.createElement('script');
+                    script.src = 'assets/js/data/blog_data.js?t=' + Date.now();
+                    script.onload = resolve;
+                    script.onerror = resolve;
+                    document.head.appendChild(script);
+                });
+                if (typeof blogData !== 'undefined') {
+                    blogPosts = blogData.posts || [];
+                    blogCategories = blogData.categories || [];
                 }
             } catch(e) {
                 console.error("Failed to load blog data", e);
@@ -844,7 +838,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 "author": {
                     "@type": "Person",
                     "name": "Anurag Pareek",
-                    "url": "https://anuragpareek016.engineer"
+                    "url": "https://anurag.openfrontierlabs.tech"
                 },
                 "datePublished": post.date || new Date().toISOString(),
                 "wordCount": words,
