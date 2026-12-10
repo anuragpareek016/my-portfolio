@@ -35,7 +35,7 @@
     <meta name="twitter:title" content="Contact Anurag Pareek - OpenFrontier Labs">
     <meta name="twitter:description" content="Reach Anurag Pareek for AI automation, data pipelines, or studio engineering engagements.">
     <meta name="twitter:image" content="https://anurag.openfrontierlabs.tech/assets/images/profile.webp">
-    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=1494">
+    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=1498">
     <link rel="stylesheet" href="assets/css/features/identity.css?v=1494">
 </head>
 
@@ -86,10 +86,6 @@
                         <button type="submit" title="Send via WhatsApp" class="chat-send-btn" style="background: transparent; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 15px 0 0 !important; outline: none !important; min-width: 0 !important; min-height: 0 !important; width: auto !important; height: auto !important;"><i
                                 class="fa-brands fa-whatsapp"></i></button>
                     </div>
-                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-                        <button type="submit" class="btn primary"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
-                        <button type="button" id="contact-email-compose" class="btn secondary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
-                    </div>
                 </form>
 
                 <div class="direct-contact">
@@ -118,24 +114,7 @@
         <p>&copy; 2026 Anurag Pareek · OpenFrontier Labs. All rights reserved.</p>
     </footer>
 
-    <script src="assets/js/core/script.js?v=1494" defer></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const emailComposeBtn = document.getElementById('contact-email-compose');
-            const form = document.getElementById('whatsapp-form');
-            if (emailComposeBtn && form) {
-                emailComposeBtn.addEventListener('click', () => {
-                    if (!form.reportValidity()) return;
-                    const name = (document.getElementById('name')?.value || '').trim();
-                    const email = (document.getElementById('email')?.value || '').trim();
-                    const message = (document.getElementById('message')?.value || '').trim();
-                    const subject = encodeURIComponent(`[Portfolio Inquiry] Message from ${name}`);
-                    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n`);
-                    window.location.href = `mailto:anuragpareek@openfrontierlabs.tech?subject=${subject}&body=${body}`;
-                });
-            }
-        });
-    </script>
+    <script src="assets/js/core/script.js?v=1497" defer></script>
     <script src="assets/js/core/particles.js?v=1494" defer></script>
     <script src="assets/js/features/sound_haptics.js?v=1494" defer></script>
     <script src="assets/js/features/terminal.js?v=1494" defer></script>
