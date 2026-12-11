@@ -5,8 +5,8 @@
 */
 
 :root {
-    --bg-color: #000000;
-    --glass-bg: #121815;
+    --bg-color: #060609;
+    --glass-bg: rgba(13, 14, 19, 0.72);
     --text-color: #F5F5F5;
     --primary-color: #F5F5F5;
     --secondary-color: #9A9A9A;
@@ -156,9 +156,19 @@ h1, h2, h3, h4, h5, h6, .logo, .section-title, .hero-content h1 {
 
 /* Navbar */
 .navbar {
-    background: rgba(0, 0, 0, 0.1) !important;
+    background: rgba(6, 6, 9, 0.16) !important;
     border-bottom: none !important;
-    backdrop-filter: blur(2px) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+body.light-mode {
+    --bg-color: #ececef !important;
+    --glass-bg: rgba(255, 255, 255, 0.62) !important;
+}
+body.light-mode .navbar {
+    background: rgba(236, 236, 239, 0.28) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
 }
 .nav-links a {
     font-family: var(--font-primary) !important;
@@ -236,11 +246,11 @@ input[type="range"]::-webkit-slider-thumb {
     letter-spacing: 0.05em !important;
 }
 
-/* Cybernetic Crosshair Overlay */
+/* Architectural Crosshair Overlay (harmonized with diffused grain aura) */
 .cyber-crosshair-x, .cyber-crosshair-y {
     position: fixed;
-    background: rgba(0, 255, 102, 0.35);
-    box-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
+    background: rgba(255, 255, 255, 0.065);
+    box-shadow: none;
     pointer-events: none;
     z-index: 9998;
 }
@@ -259,8 +269,8 @@ input[type="range"]::-webkit-slider-thumb {
 }
 .cyber-coords {
     position: fixed;
-    color: rgba(0, 255, 102, 0.8);
-    text-shadow: 0 0 5px rgba(0, 255, 102, 0.5);
+    color: rgba(255, 255, 255, 0.44);
+    text-shadow: none;
     font-family: var(--font-primary);
     font-size: 10px;
     pointer-events: none;
@@ -269,6 +279,15 @@ input[type="range"]::-webkit-slider-thumb {
     left: -100px;
     padding: 4px;
     line-height: 1.2;
+}
+body.light-mode .cyber-crosshair-x,
+body.light-mode .cyber-crosshair-y {
+    background: rgba(15, 23, 42, 0.07) !important;
+    box-shadow: none !important;
+}
+body.light-mode .cyber-coords {
+    color: rgba(15, 23, 42, 0.46) !important;
+    text-shadow: none !important;
 }
 
 /* ASCII Background Element */
@@ -1152,11 +1171,16 @@ body .glass, body .card, body .certificate-card, body .game-card, body .contact-
     position: relative; /* For pseudo-element */
 }
 
-/* Allow glowing cyan grid to shine through only on hover */
+/* Smoked frosted glass hover without jarring dark opaque flip */
 .glass:hover, .card:hover, .exec-card:hover, .project-card:hover, .certificate-card:hover, .cert-card:hover, .game-card:hover, .article-card:hover, .resume-card:hover, .about-card:hover, .terminal-card:hover, .ide-hero-card:hover, .timeline-content:hover, .contact-container:hover, .modal-content:hover, .dsa-container:hover,
 .certificates-page .certificate-card:hover, .games-page .game-card:hover,
 body .glass:hover, body .card:hover, body .certificate-card:hover, body .game-card:hover, body .contact-container:hover, .contact-page .contact-container:hover {
-    background-color: #0a0e0c !important;
+    background-color: rgba(18, 20, 28, 0.86) !important;
+}
+body.light-mode .glass:hover, body.light-mode .card:hover, body.light-mode .exec-card:hover, body.light-mode .project-card:hover, body.light-mode .certificate-card:hover, body.light-mode .cert-card:hover, body.light-mode .game-card:hover, body.light-mode .article-card:hover, body.light-mode .resume-card:hover, body.light-mode .about-card:hover, body.light-mode .terminal-card:hover, body.light-mode .ide-hero-card:hover, body.light-mode .timeline-content:hover, body.light-mode .contact-container:hover, body.light-mode .modal-content:hover, body.light-mode .dsa-container:hover,
+body.light-mode .certificates-page .certificate-card:hover, body.light-mode .games-page .game-card:hover,
+html body.light-mode .glass:hover, html body.light-mode .card:hover, html body.light-mode .certificate-card:hover, html body.light-mode .game-card:hover, html body.light-mode .contact-container:hover {
+    background-color: rgba(255, 255, 255, 0.82) !important;
 }
 
 @property --trace-angle {
