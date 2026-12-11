@@ -128,9 +128,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = e.target.closest(interactiveSelectors);
         if (!target || !width || !height) return;
 
-        if (target.classList.contains('hero-identity-wrapper')) {
-            pulseTarget = Math.max(pulseTarget, 0.72);
-            return;
+        const isIdentity = target.classList.contains('hero-identity-wrapper');
+        if (isIdentity) {
+            pulseTarget = Math.max(pulseTarget, 0.78);
         }
 
         const rect = target.getBoundingClientRect();
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hh = Math.max(0.03, (rect.height * 0.5) / height);
 
         hoverRectTarget = [cx, cy, hw, hh];
-        hoverBoxIntensityTarget = target.classList.contains('btn') ? 0.65 : 0.90;
+        hoverBoxIntensityTarget = isIdentity ? 1.0 : (target.classList.contains('btn') ? 0.68 : 0.92);
     }, { passive: true });
 
     document.addEventListener('mouseout', (e) => {
@@ -447,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 hbDiff.x *= aspect;
                 vec2 hbSize = vec2(u_hoverRect.z * aspect, u_hoverRect.w);
                 float boxD = max(0.0, sdBox(hbDiff, hbSize));
-                float hoverBacklight = exp(-boxD * boxD * 145.0) * u_hoverIntensity * 0.24;
+                float hoverBacklight = exp(-boxD * boxD * 105.0) * u_hoverIntensity * 0.32;
 
                 float globalPulse = u_pulse * (0.12 + 0.16 * totalAura);
 
