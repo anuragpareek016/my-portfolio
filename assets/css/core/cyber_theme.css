@@ -157,19 +157,23 @@ h1, h2, h3, h4, h5, h6, .logo, .section-title, .hero-content h1 {
 
 /* Navbar */
 .navbar {
-    background: rgba(6, 6, 9, 0.16) !important;
-    border-bottom: none !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    background: rgba(10, 11, 18, 0.42) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
 }
 body.light-mode {
     --bg-color: #ececef !important;
     --glass-bg: rgba(255, 255, 255, 0.62) !important;
 }
 body.light-mode .navbar {
-    background: rgba(236, 236, 239, 0.28) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    background: rgba(255, 255, 255, 0.42) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
 }
 .nav-links a {
     font-family: var(--font-primary) !important;
@@ -247,30 +251,13 @@ input[type="range"]::-webkit-slider-thumb {
     letter-spacing: 0.05em !important;
 }
 
-/* Architectural Crosshair Overlay (harmonized with diffused grain aura) */
+/* Hide full-screen cross-axis lines so they never cut through text, portrait, or grain */
 .cyber-crosshair-x, .cyber-crosshair-y {
-    position: fixed;
-    background: rgba(255, 255, 255, 0.065);
-    box-shadow: none;
-    pointer-events: none;
-    z-index: 9998;
-}
-.cyber-crosshair-x {
-    width: 100vw;
-    height: 1px;
-    left: 0;
-    top: -100px;
-}
-.cyber-crosshair-y {
-    height: 100vh;
-    height: 100dvh;
-    width: 1px;
-    top: 0;
-    left: -100px;
+    display: none !important;
 }
 .cyber-coords {
     position: fixed;
-    color: rgba(255, 255, 255, 0.44);
+    color: rgba(255, 255, 255, 0.48);
     text-shadow: none;
     font-family: var(--font-primary);
     font-size: 10px;
@@ -281,13 +268,8 @@ input[type="range"]::-webkit-slider-thumb {
     padding: 4px;
     line-height: 1.2;
 }
-body.light-mode .cyber-crosshair-x,
-body.light-mode .cyber-crosshair-y {
-    background: rgba(15, 23, 42, 0.07) !important;
-    box-shadow: none !important;
-}
 body.light-mode .cyber-coords {
-    color: rgba(15, 23, 42, 0.46) !important;
+    color: rgba(15, 23, 42, 0.52) !important;
     text-shadow: none !important;
 }
 
@@ -586,10 +568,17 @@ body.light-mode .cyber-coords {
     border-radius: 12px !important;
 }
 
-/* Enforce circular elements explicitly to prevent 12px overrides */
+/* Enforce circular elements explicitly & replace heavy dark muddy drop shadow with clean glass rim */
 .profile-img-container, .profile-img, .profile-img-container::before, 
 .timeline-dot, .social-links a, .term-dot, .color-dot {
     border-radius: 50% !important;
+}
+.profile-image-container, .profile-img {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 8px 22px rgba(0, 0, 0, 0.18) !important;
+}
+body.light-mode .profile-image-container,
+body.light-mode .profile-img {
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.09), 0 8px 20px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* ==========================================================================

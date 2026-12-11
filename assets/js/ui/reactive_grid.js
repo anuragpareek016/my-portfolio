@@ -121,13 +121,17 @@ document.addEventListener('DOMContentLoaded', () => {
         '.contact-container',
         '.dsa-container',
         '.btn',
-        '.hero-identity-wrapper',
-        '.hero-visual'
+        '.hero-identity-wrapper'
     ].join(', ');
 
     document.addEventListener('mouseover', (e) => {
         const target = e.target.closest(interactiveSelectors);
         if (!target || !width || !height) return;
+
+        if (target.classList.contains('hero-identity-wrapper')) {
+            pulseTarget = Math.max(pulseTarget, 0.72);
+            return;
+        }
 
         const rect = target.getBoundingClientRect();
         const cx = (rect.left + rect.width * 0.5) / width;
@@ -136,11 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hh = Math.max(0.03, (rect.height * 0.5) / height);
 
         hoverRectTarget = [cx, cy, hw, hh];
-        hoverBoxIntensityTarget = target.classList.contains('btn') ? 0.72 : 1.0;
-
-        if (target.classList.contains('hero-identity-wrapper')) {
-            pulseTarget = Math.max(pulseTarget, 0.75);
-        }
+        hoverBoxIntensityTarget = target.classList.contains('btn') ? 0.65 : 0.90;
     }, { passive: true });
 
     document.addEventListener('mouseout', (e) => {
@@ -264,16 +264,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Smooth velocity curl + magnetic pull around cursor
+                // Focused fluid curl warp & magnetic wave pull right around cursor
                 vec2 md = uvInteractive - u_mouse;
                 vec2 mdAspect = vec2(md.x * aspect, md.y);
                 float mDist = length(mdAspect);
-                float mFalloff = exp(-mDist * mDist * 3.4);
+                float mFalloff = exp(-mDist * mDist * 6.0);
                 float velMag = length(u_vel);
 
-                // Drag liquid silk softly with velocity & draw subtle vortex swirl near pointer
                 vec2 perp = vec2(-mdAspect.y, mdAspect.x);
-                vec2 cursorWarp = (-u_vel * 0.85 + perp * velMag * 1.15 - mdAspect * 0.14) * mFalloff;
+                vec2 cursorWarp = (-u_vel * 1.15 + perp * velMag * 1.45 - mdAspect * 0.22) * mFalloff;
 
                 // Aspect-balanced coordinates centered softly across full viewport
                 vec2 p;
@@ -415,11 +414,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Bottom-right tail
                 vec3 tailPigment = mix(colCoral, colAmber, smoothstep(-0.35, -0.05, pw.y));
 
-                // Weight layers across full canvas (kept balanced behind left typography)
-                float upperA = maskUpper * 0.96;
-                float lobeA  = maskLobe * 0.98;
-                float leftA  = maskLeftSweep * 0.52;
-                float tailA  = maskBottomTail * 0.72;
+                // Weight layers with crisp separation so dark obsidian pockets & vivid gradients stay jewel-rich
+                float upperA = pow(maskUpper, 1.18) * 0.96;
+                float lobeA  = pow(maskLobe, 1.18) * 0.96;
+                float leftA  = pow(maskLeftSweep, 1.35) * 0.36;
+                float tailA  = pow(maskBottomTail, 1.25) * 0.52;
 
                 float wSum = upperA + lobeA + leftA + tailA + 0.001;
                 vec3 auraColor = (
@@ -429,46 +428,49 @@ document.addEventListener('DOMContentLoaded', () => {
                     tailPigment  * tailA
                 ) / wSum;
 
-                float totalAura = clamp(max(max(upperA, lobeA), max(leftA, tailA)) + 0.12 * (leftA + tailA), 0.0, 1.0);
+                // Boost pigment chroma slightly so overlapping transitions never turn beige-muddy
+                float luma = dot(auraColor, vec3(0.299, 0.587, 0.114));
+                auraColor = clamp(mix(vec3(luma), auraColor, 1.18), 0.0, 1.0);
+
+                float totalAura = clamp(max(max(upperA, lobeA), max(leftA, tailA)) + 0.06 * (leftA + tailA), 0.0, 1.0);
 
                 // ----------------------------------------------------------
-                // 4) Interactive Cursor Lens, Hover Box Glow, & Run-Code Pulse
+                // 4) Interactive Cursor Lens, Card Backlighting & Ripple
                 // ----------------------------------------------------------
-                // Cursor radial aura shifts color smoothly toward warm amber/indigo contrast
-                float cursorRadius = exp(-mDist * mDist * 4.2);
-                vec3 cursorTint = mix(colAmber, colOrchid, 0.45 + 0.35 * sin(t * 0.6));
-                float cursorLift = cursorRadius * (0.30 + min(0.35, velMag * 3.2)) * (0.35 + 0.65 * u_pointerActive);
+                // Focused cursor jewel lens (tight radius, chromatic lift — zero whitewash!)
+                float cursorRadius = exp(-mDist * mDist * 9.5);
+                vec3 cursorTint = mix(colAmber, colCobalt, 0.45 + 0.35 * sin(t * 0.65));
+                float cursorLift = cursorRadius * (0.20 + min(0.24, velMag * 2.2)) * (0.30 + 0.70 * u_pointerActive);
 
-                // Hovered Card / CTA optical backlighting contour
+                // Card / button optical backlighting contour (tight framing around hovered card only)
                 vec2 hbDiff = uv - u_hoverRect.xy;
                 hbDiff.x *= aspect;
                 vec2 hbSize = vec2(u_hoverRect.z * aspect, u_hoverRect.w);
                 float boxD = max(0.0, sdBox(hbDiff, hbSize));
-                float hoverBacklight = exp(-boxD * boxD * 85.0) * u_hoverIntensity * 0.34;
+                float hoverBacklight = exp(-boxD * boxD * 145.0) * u_hoverIntensity * 0.24;
 
-                // Ambient triggered pulse (hero collapse / Run Code / theme switch)
-                float globalPulse = u_pulse * (0.18 + 0.24 * totalAura);
+                float globalPulse = u_pulse * (0.12 + 0.16 * totalAura);
 
                 float interactiveGlow = cursorLift + hoverBacklight + rippleGlow + globalPulse;
-                auraColor = mix(auraColor, cursorTint, clamp(cursorLift * 0.85 + hoverBacklight * 0.65, 0.0, 0.75));
+                auraColor = mix(auraColor, cursorTint, clamp(cursorLift * 1.1 + hoverBacklight * 0.8, 0.0, 0.68));
 
                 // ----------------------------------------------------------
-                // 5) Dark Mode & Light Mode Output Mapping
+                // 5) Dark Mode & Light Mode Output Mapping (Filmic Tone Curve)
                 // ----------------------------------------------------------
-                // Dark Mode: obsidian + full-canvas luminous silk glow (balanced so #f5f5f5 text reads crisp)
-                float darkCap = aspect < 1.0 ? 0.50 : 0.62;
-                vec3 darkBase = vec3(0.024, 0.025, 0.038); // #06060a
-                float leftReadabilityGuard = mix(0.66, 1.0, smoothstep(0.18, 0.54, uv.x));
-                float darkWeight = (totalAura * darkCap * leftReadabilityGuard) + interactiveGlow * 0.55;
+                float darkCap = aspect < 1.0 ? 0.44 : 0.52;
+                vec3 darkBase = vec3(0.022, 0.024, 0.036); // deep obsidian valleys
+                float leftReadabilityGuard = mix(0.58, 1.0, smoothstep(0.16, 0.52, uv.x));
+                float darkWeight = (totalAura * darkCap * leftReadabilityGuard) + interactiveGlow * 0.42;
                 vec3 darkSilk = darkBase + auraColor * darkWeight;
-                darkSilk = mix(darkSilk, auraColor * 0.72, clamp(totalAura * 0.20 * leftReadabilityGuard, 0.0, 0.22));
+                // Smooth filmic highlight compression prevents pale washed-out chalk highlights
+                darkSilk = darkSilk / (vec3(1.0) + max(vec3(0.0), darkSilk - 0.44) * 0.85);
 
-                // Light Mode: warm alabaster #ececef with full flowing editorial ribbons & gentle left typography headroom
+                // Light Mode: warm alabaster #ececef with vivid flowing gradients & breathable left margin
                 vec3 lightBase = vec3(0.925, 0.929, 0.937);
-                float lightLeftGuard = mix(0.42, 1.0, smoothstep(0.12, 0.52, uv.x));
-                float lightMix = clamp(pow(totalAura, 0.90) * 0.96 * lightLeftGuard + interactiveGlow * 0.32, 0.0, 0.98);
+                float lightLeftGuard = mix(0.40, 1.0, smoothstep(0.12, 0.52, uv.x));
+                float lightMix = clamp(pow(totalAura, 0.92) * 0.95 * lightLeftGuard + interactiveGlow * 0.26, 0.0, 0.96);
                 vec3 lightSilk = mix(lightBase, auraColor, lightMix);
-                lightSilk = mix(lightSilk, lightSilk + cursorTint * 0.14, clamp(interactiveGlow * 0.5, 0.0, 0.35));
+                lightSilk = mix(lightSilk, mix(lightSilk, cursorTint, 0.22), clamp(interactiveGlow * 0.45, 0.0, 0.28));
 
                 vec3 col = mix(darkSilk, lightSilk, u_light);
 
