@@ -1910,4 +1910,295 @@ body.light-mode #projects-container .about-card .project-corner-repo:hover {
     }
 }
 
+/* === FLUID NEON MESH STYLE OVERRIDE (REVERSIBLE) === */
+:root {
+    --bg-color: #04071a;
+    --glass-bg: rgba(7, 11, 34, 0.46);
+    --text-color: #FFFFFF;
+    --primary-color: #FFFFFF;
+    --secondary-color: rgba(242, 246, 255, 0.88);
+}
+
+body {
+    background-color: #04071a !important;
+    color: #FFFFFF !important;
+}
+body.light-mode {
+    background-color: #eff3ff !important;
+    color: #0f172a !important;
+}
+
+.fluid-mesh-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 68% 54% at 50% 0%, #050924 0%, transparent 72%),
+        radial-gradient(ellipse 70% 56% at 50% 100%, #04071c 0%, transparent 74%),
+        linear-gradient(125deg, #070b28 0%, #04071a 52%, #130728 100%);
+    --mx: 0px;
+    --my: 0px;
+}
+
+.fluid-ribbon {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Left: glowing periwinkle blue sweep */
+.fluid-ribbon.periwinkle-left {
+    width: 64vw;
+    height: 76vh;
+    left: -18vw;
+    top: 4vh;
+    background: radial-gradient(circle at 46% 50%,
+        rgba(99, 134, 255, 0.96) 0%,
+        rgba(78, 108, 252, 0.72) 42%,
+        rgba(37, 56, 178, 0.18) 72%,
+        transparent 100%);
+    filter: blur(92px);
+    transform: translate3d(calc(var(--mx) * 0.65), calc(var(--my) * 0.65), 0) rotate(-14deg);
+    animation: meshOrbitA 19s ease-in-out infinite alternate;
+}
+
+/* Bottom-left: electric neon violet surge */
+.fluid-ribbon.violet-bottom-left {
+    width: 62vw;
+    height: 70vh;
+    left: -14vw;
+    bottom: -18vh;
+    background: radial-gradient(circle at 45% 52%,
+        rgba(138, 43, 255, 0.96) 0%,
+        rgba(111, 44, 248, 0.74) 44%,
+        rgba(64, 29, 168, 0.20) 74%,
+        transparent 100%);
+    filter: blur(105px);
+    transform: translate3d(calc(var(--mx) * -0.55), calc(var(--my) * 0.75), 0) rotate(16deg);
+    animation: meshOrbitB 23s ease-in-out infinite alternate;
+}
+
+/* Center-left to center: luminous curved light ribbon separating blue & navy zones */
+.fluid-ribbon.luminous-arc-1 {
+    width: 58vw;
+    height: 36vh;
+    left: 10vw;
+    top: 26vh;
+    background: radial-gradient(ellipse at 48% 50%,
+        rgba(128, 178, 255, 0.88) 0%,
+        rgba(92, 132, 255, 0.68) 38%,
+        rgba(56, 189, 248, 0.24) 68%,
+        transparent 100%);
+    filter: blur(84px);
+    transform: translate3d(calc(var(--mx) * 1.1), calc(var(--my) * -0.7), 0) rotate(-26deg) scaleX(1.35);
+    animation: meshOrbitC 17s ease-in-out infinite alternate;
+}
+
+/* Secondary inner curved highlight ribbon bridging periwinkle -> midnight valley */
+.fluid-ribbon.luminous-arc-2 {
+    width: 48vw;
+    height: 32vh;
+    left: 16vw;
+    bottom: 14vh;
+    background: radial-gradient(ellipse at 50% 50%,
+        rgba(167, 139, 250, 0.82) 0%,
+        rgba(99, 102, 241, 0.56) 44%,
+        rgba(15, 23, 66, 0.08) 78%,
+        transparent 100%);
+    filter: blur(112px);
+    transform: translate3d(calc(var(--mx) * -0.85), calc(var(--my) * -0.85), 0) rotate(22deg) scaleX(1.25);
+    animation: meshOrbitA 21s ease-in-out infinite alternate-reverse;
+}
+
+/* Center-top & bottom-center midnight navy anchor pockets to keep crisp dark contrast valleys */
+.fluid-ribbon.navy-anchor-top {
+    width: 46vw;
+    height: 44vh;
+    left: 27vw;
+    top: -16vh;
+    background: radial-gradient(circle at 50% 40%,
+        rgba(4, 7, 28, 0.96) 0%,
+        rgba(6, 11, 40, 0.72) 55%,
+        transparent 100%);
+    filter: blur(80px);
+}
+
+.fluid-ribbon.navy-anchor-bottom {
+    width: 48vw;
+    height: 44vh;
+    left: 26vw;
+    bottom: -18vh;
+    background: radial-gradient(circle at 50% 60%,
+        rgba(4, 7, 26, 0.95) 0%,
+        rgba(8, 12, 42, 0.70) 56%,
+        transparent 100%);
+    filter: blur(82px);
+}
+
+/* Right side: vibrant hot magenta */
+.fluid-ribbon.magenta-right {
+    width: 58vw;
+    height: 70vh;
+    right: -14vw;
+    top: 2vh;
+    background: radial-gradient(circle at 52% 48%,
+        rgba(235, 30, 158, 0.96) 0%,
+        rgba(198, 28, 148, 0.72) 44%,
+        rgba(102, 18, 98, 0.16) 76%,
+        transparent 100%);
+    filter: blur(96px);
+    transform: translate3d(calc(var(--mx) * -0.7), calc(var(--my) * 0.6), 0) rotate(14deg);
+    animation: meshOrbitB 20s ease-in-out infinite alternate-reverse;
+}
+
+/* Right/lower-right: glowing neon pink sweep */
+.fluid-ribbon.neon-pink-right {
+    width: 56vw;
+    height: 68vh;
+    right: -12vw;
+    bottom: -14vh;
+    background: radial-gradient(circle at 50% 54%,
+        rgba(255, 70, 186, 0.96) 0%,
+        rgba(244, 42, 158, 0.70) 44%,
+        rgba(128, 18, 96, 0.15) 75%,
+        transparent 100%);
+    filter: blur(114px);
+    transform: translate3d(calc(var(--mx) * 0.6), calc(var(--my) * -0.75), 0) rotate(-18deg);
+    animation: meshOrbitC 22s ease-in-out infinite alternate;
+}
+
+.fluid-grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.24;
+    mix-blend-mode: overlay;
+    background-repeat: repeat;
+    background-size: 160px 160px;
+}
+
+@keyframes meshOrbitA {
+    0% { margin-top: 0px; margin-left: 0px; }
+    100% { margin-top: 28px; margin-left: -22px; }
+}
+@keyframes meshOrbitB {
+    0% { margin-top: 0px; margin-left: 0px; }
+    100% { margin-top: -26px; margin-left: 24px; }
+}
+@keyframes meshOrbitC {
+    0% { margin-top: 0px; margin-left: 0px; }
+    100% { margin-top: 20px; margin-left: 26px; }
+}
+
+/* Crisp White Typography & Semi-Transparent Glassmorphic Cards (backdrop-filter: blur(12px)) */
+body:not(.light-mode) .hero-text,
+body:not(.light-mode) .hero-subtitle,
+body:not(.light-mode) .subtitle,
+body:not(.light-mode) .greeting,
+body:not(.light-mode) .about-card p,
+body:not(.light-mode) .timeline-content p,
+body:not(.light-mode) .exec-company {
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-shadow: 0 1px 10px rgba(4, 7, 26, 0.35) !important;
+}
+
+body:not(.light-mode) h1,
+body:not(.light-mode) h2,
+body:not(.light-mode) h3,
+body:not(.light-mode) h4,
+body:not(.light-mode) .highlight,
+body:not(.light-mode) .hero-brand-link {
+    color: #FFFFFF !important;
+}
+
+body:not(.light-mode) .glass,
+body:not(.light-mode) .card,
+body:not(.light-mode) .exec-card,
+body:not(.light-mode) .project-card,
+body:not(.light-mode) .certificate-card,
+body:not(.light-mode) .cert-card,
+body:not(.light-mode) .game-card,
+body:not(.light-mode) .article-card,
+body:not(.light-mode) .resume-card,
+body:not(.light-mode) .about-card,
+body:not(.light-mode) .terminal-card,
+body:not(.light-mode) .ide-hero-card,
+body:not(.light-mode) .timeline-content,
+body:not(.light-mode) .contact-container,
+body:not(.light-mode) .modal-content,
+body:not(.light-mode) .dsa-container {
+    background: rgba(7, 11, 34, 0.44) !important;
+    background-color: rgba(7, 11, 34, 0.44) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 12px 32px rgba(4, 7, 26, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+body:not(.light-mode) .glass:hover,
+body:not(.light-mode) .card:hover,
+body:not(.light-mode) .project-card:hover,
+body:not(.light-mode) .certificate-card:hover,
+body:not(.light-mode) .game-card:hover,
+body:not(.light-mode) .article-card:hover,
+body:not(.light-mode) .about-card:hover,
+body:not(.light-mode) .ide-hero-card:hover,
+body:not(.light-mode) .timeline-content:hover,
+body:not(.light-mode) .contact-container:hover {
+    background: rgba(11, 16, 48, 0.58) !important;
+    background-color: rgba(11, 16, 48, 0.58) !important;
+    border-color: rgba(165, 180, 252, 0.36) !important;
+}
+
+body:not(.light-mode) .navbar {
+    background: rgba(7, 11, 34, 0.48) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 8px 26px rgba(4, 7, 26, 0.20) !important;
+}
+
+/* Light-mode adaptation keeps fluid mesh vibrant while protecting dark slate legibility */
+body.light-mode .fluid-mesh-backdrop {
+    background:
+        radial-gradient(ellipse 68% 54% at 50% 0%, #e6ecff 0%, transparent 72%),
+        radial-gradient(ellipse 70% 56% at 50% 100%, #e9e7ff 0%, transparent 74%),
+        #eff3ff;
+}
+body.light-mode .fluid-ribbon.navy-anchor-top,
+body.light-mode .fluid-ribbon.navy-anchor-bottom {
+    background: radial-gradient(circle at 50% 50%, rgba(236, 240, 255, 0.88) 0%, transparent 100%);
+}
+body.light-mode .fluid-ribbon {
+    opacity: 0.58;
+}
+body.light-mode .glass,
+body.light-mode .card,
+body.light-mode .project-card,
+body.light-mode .about-card,
+body.light-mode .ide-hero-card,
+body.light-mode .timeline-content,
+body.light-mode .contact-container {
+    background: rgba(255, 255, 255, 0.64) !important;
+    background-color: rgba(255, 255, 255, 0.64) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+
+@media (max-width: 768px) {
+    .fluid-ribbon.periwinkle-left { width: 92vw; height: 55vh; left: -24vw; }
+    .fluid-ribbon.violet-bottom-left { width: 92vw; height: 55vh; left: -20vw; }
+    .fluid-ribbon.magenta-right { width: 88vw; height: 52vh; right: -24vw; }
+    .fluid-ribbon.neon-pink-right { width: 92vw; height: 54vh; right: -22vw; }
+    .fluid-ribbon.luminous-arc-1,
+    .fluid-ribbon.luminous-arc-2 { width: 96vw; left: 2vw; }
+}
+/* === END FLUID NEON MESH STYLE OVERRIDE === */
+
+
 
