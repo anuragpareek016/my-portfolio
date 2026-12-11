@@ -2151,7 +2151,37 @@ body:not(.light-mode) .timeline-content:hover,
 body:not(.light-mode) .contact-container:hover {
     background: rgba(11, 16, 48, 0.58) !important;
     background-color: rgba(11, 16, 48, 0.58) !important;
-    border-color: rgba(165, 180, 252, 0.36) !important;
+    border-color: rgba(199, 210, 254, 0.34) !important;
+    transform: translateY(-2px);
+}
+
+/* Remove boxy dashed neon border traces on cards hover */
+.glass::after, .card::after, .exec-card::after, .project-card::after,
+.certificate-card::after, .cert-card::after, .game-card::after,
+.article-card::after, .resume-card::after, .about-card::after,
+.terminal-card::after, #ide-hero-sandbox.ide-hero-card::after,
+.contact-container::after, .modal-content::after, .dsa-container::after,
+.neon-trace,
+body .glass::after, body .card::after, body .certificate-card::after,
+body .game-card::after, body .contact-container::after,
+body.light-mode .glass::after, body.light-mode .card::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+body:not(.light-mode) .glass:hover i,
+body:not(.light-mode) .card:hover i,
+body:not(.light-mode) .about-card:hover i,
+body:not(.light-mode) .project-card:hover i,
+body:not(.light-mode) .certificate-card:hover i,
+body:not(.light-mode) .article-card:hover i,
+body:not(.light-mode) .contact-container:hover i,
+body:not(.light-mode) .glass:hover svg,
+body:not(.light-mode) .about-card:hover svg,
+body:not(.light-mode) .project-card:hover svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    filter: none !important;
 }
 
 body:not(.light-mode) .navbar {

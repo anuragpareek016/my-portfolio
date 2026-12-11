@@ -213,20 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
         spawnRipple(e.clientX, e.clientY, 1.0);
     }, { passive: true });
 
-    const interactiveSelectors = [
-        '.about-card',
-        '.project-card',
-        '.certificate-card',
-        '.cert-card',
-        '.game-card',
-        '.article-card',
-        '.timeline-content',
-        '.ide-hero-card',
-        '.contact-container',
-        '.dsa-container',
-        '.btn',
-        '.hero-identity-wrapper'
-    ].join(', ');
+    // Keep the luminous rectangular glass backlight plate exclusively on the Hero Identity nameplate
+    const interactiveSelectors = '.hero-identity-wrapper';
 
     document.addEventListener('mouseover', (e) => {
         if (e.target.closest('#hero-profile-container, .profile-img')) {
@@ -452,15 +440,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         + vec2(0.0, (u_scroll - 0.5) * 0.14);
                 float audioBoost = 1.0 + u_audioOn * 0.35 * sin(t * 2.2);
 
-                // Smooth organic diagonal flowing contour field
-                float wavePhase = pw.x * 2.6 - pw.y * 2.1
-                                + sin(pw.y * 3.8 + t * 0.28 * audioBoost) * 0.42
-                                + cos(pw.x * 3.1 - t * 0.22) * 0.36
-                                + length(pw - vec2(aspect * 0.5, 0.5)) * 1.8;
+                // Subtle, wide-spaced organic wave contours softly faded into the mesh
+                float wavePhase = pw.x * 1.15 - pw.y * 0.95
+                                + sin(pw.y * 2.2 + t * 0.24 * audioBoost) * 0.35
+                                + cos(pw.x * 1.9 - t * 0.18) * 0.30
+                                + length(pw - vec2(aspect * 0.5, 0.5)) * 0.85;
                 float contourRaw = abs(fract(wavePhase) - 0.5);
-                float ambientContour = smoothstep(0.042, 0.008, contourRaw);
+                float ambientContour = smoothstep(0.065, 0.014, contourRaw);
 
-                // Ambient contour softly visible everywhere, intensifies inside cursor torch / ripples / trail
                 float torchZone = clamp(
                     exp(-mDist * mDist * 8.5) * (0.35 + 0.65 * u_pointerActive) +
                     cometMask * 0.70 +
@@ -468,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     sweepBand * 0.75,
                     0.0, 1.0
                 );
-                float contourAlpha = ambientContour * mix(0.055, 0.20, torchZone);
+                float contourAlpha = ambientContour * mix(0.012, 0.060, torchZone);
 
                 // Harmonized neon-periwinkle / pink ribbon tint matched to fluid mesh zones
                 vec3 periwinkleTone = vec3(0.42, 0.62, 1.00);
