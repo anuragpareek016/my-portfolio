@@ -2130,92 +2130,28 @@ body:not(.light-mode) .ide-hero-card,
 body:not(.light-mode) .timeline-content,
 body:not(.light-mode) .contact-container,
 body:not(.light-mode) .modal-content,
-body:not(.light-mode) .dsa-container,
-body:not(.light-mode) .skills-wrapper,
-body:not(.light-mode) .games-page .game-card,
-body:not(.light-mode) .certificates-page .certificate-card {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        148deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.06) 36%,
-        rgba(18, 25, 64, 0.18) 72%,
-        rgba(8, 12, 38, 0.30) 100%
-    ) !important;
-    backdrop-filter: blur(24px) saturate(165%) brightness(1.06) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(165%) brightness(1.06) !important;
-    border: none !important;
-    border-color: transparent !important;
-    border-radius: 22px !important;
-    box-shadow:
-        0 24px 48px -12px rgba(4, 7, 28, 0.52),
-        0 10px 24px -6px rgba(4, 7, 28, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 1px 0 0 rgba(255, 255, 255, 0.10),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05) !important;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                background-image 0.32s ease !important;
-}
-
-body:not(.light-mode) .ide-topbar {
-    background: transparent !important;
-    border: none !important;
-    border-bottom: none !important;
-}
-
-body:not(.light-mode) .ide-code-area {
-    background: rgba(5, 8, 28, 0.44) !important;
-    border: none !important;
-    border-radius: 14px !important;
-    box-shadow: inset 0 2px 12px rgba(3, 5, 20, 0.36) !important;
-}
-
-body:not(.light-mode) .ide-code-area > div:not(.studio-preset-strip) {
-    color: rgba(216, 226, 255, 0.86) !important;
-}
-
-body:not(.light-mode) .timeline-content:hover h3,
-body:not(.light-mode) .project-card:hover h3,
-body:not(.light-mode) .cert-card:hover h3,
-body:not(.light-mode) .certificate-card:hover h3,
-body:not(.light-mode) .game-card:hover h3,
-body:not(.light-mode) .article-card:hover h3,
-body:not(.light-mode) .about-card:hover h3 {
-    color: #FFFFFF !important;
-    text-shadow: none !important;
+body:not(.light-mode) .dsa-container {
+    background: rgba(7, 11, 34, 0.44) !important;
+    background-color: rgba(7, 11, 34, 0.44) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 12px 32px rgba(4, 7, 26, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
 body:not(.light-mode) .glass:hover,
 body:not(.light-mode) .card:hover,
-body:not(.light-mode) .exec-card:hover,
 body:not(.light-mode) .project-card:hover,
 body:not(.light-mode) .certificate-card:hover,
-body:not(.light-mode) .cert-card:hover,
 body:not(.light-mode) .game-card:hover,
 body:not(.light-mode) .article-card:hover,
 body:not(.light-mode) .about-card:hover,
 body:not(.light-mode) .ide-hero-card:hover,
 body:not(.light-mode) .timeline-content:hover,
-body:not(.light-mode) .contact-container:hover,
-body:not(.light-mode) .games-page .game-card:hover,
-body:not(.light-mode) .certificates-page .certificate-card:hover {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        148deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.09) 38%,
-        rgba(22, 30, 74, 0.22) 74%,
-        rgba(10, 14, 44, 0.34) 100%
-    ) !important;
-    border: none !important;
-    border-color: transparent !important;
-    box-shadow:
-        0 30px 60px -12px rgba(4, 7, 28, 0.60),
-        0 12px 26px -6px rgba(138, 43, 255, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 1px 0 0 rgba(255, 255, 255, 0.14),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+body:not(.light-mode) .contact-container:hover {
+    background: rgba(11, 16, 48, 0.58) !important;
+    background-color: rgba(11, 16, 48, 0.58) !important;
+    border-color: rgba(199, 210, 254, 0.34) !important;
 }
 
 body:not(.light-mode) .project-card:hover,
@@ -2226,7 +2162,7 @@ body:not(.light-mode) .article-card:hover,
 body:not(.light-mode) .about-card:hover,
 body:not(.light-mode) .exec-card:hover,
 body:not(.light-mode) .timeline-content:hover {
-    transform: translateY(-3px) scale(1.005) !important;
+    transform: translateY(-2px);
 }
 
 /* Remove boxy dashed neon border traces on cards hover */
@@ -2258,58 +2194,15 @@ body:not(.light-mode) .project-card:hover svg {
     filter: none !important;
 }
 
-/* Floating Borderless Glossy Navbar & Capsule Controls */
 body:not(.light-mode) .navbar {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.06) 48%,
-        rgba(10, 14, 42, 0.28) 100%
-    ) !important;
-    backdrop-filter: blur(24px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
-    border: none !important;
-    box-shadow:
-        0 18px 40px -10px rgba(4, 7, 28, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05) !important;
+    background: rgba(7, 11, 34, 0.48) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 8px 26px rgba(4, 7, 26, 0.20) !important;
 }
 
-body:not(.light-mode) .btn:not(.ide-run-btn):not(.chat-send-btn),
-body:not(.light-mode) .preset-btn,
-body:not(.light-mode) .tag,
-body:not(.light-mode) .exec-tag,
-body:not(.light-mode) .skill-tag {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.20) 0%,
-        rgba(255, 255, 255, 0.08) 100%
-    ) !important;
-    backdrop-filter: blur(14px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
-    border: none !important;
-    box-shadow:
-        0 10px 22px -6px rgba(4, 7, 28, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
-}
-
-body:not(.light-mode) .btn:not(.ide-run-btn):not(.chat-send-btn):hover,
-body:not(.light-mode) .preset-btn:hover,
-body:not(.light-mode) .skill-tag:hover {
-    background-image: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(255, 255, 255, 0.14) 100%
-    ) !important;
-    border: none !important;
-    box-shadow:
-        0 14px 28px -6px rgba(4, 7, 28, 0.44),
-        inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
-}
-
-/* Light-mode adaptation keeps fluid mesh vibrant while giving borderless glossy floating glass */
+/* Light-mode adaptation keeps fluid mesh vibrant while protecting dark slate legibility */
 body.light-mode .fluid-mesh-backdrop {
     background:
         radial-gradient(ellipse 68% 54% at 50% 0%, #e6ecff 0%, transparent 72%),
@@ -2325,144 +2218,16 @@ body.light-mode .fluid-ribbon {
 }
 body.light-mode .glass,
 body.light-mode .card,
-body.light-mode .exec-card,
 body.light-mode .project-card,
-body.light-mode .certificate-card,
-body.light-mode .cert-card,
-body.light-mode .game-card,
-body.light-mode .article-card,
-body.light-mode .resume-card,
 body.light-mode .about-card,
 body.light-mode .ide-hero-card,
 body.light-mode .timeline-content,
-body.light-mode .contact-container,
-body.light-mode .modal-content,
-body.light-mode .dsa-container,
-body.light-mode .skills-wrapper,
-body.light-mode .games-page .game-card,
-body.light-mode .certificates-page .certificate-card {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        148deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(255, 255, 255, 0.46) 52%,
-        rgba(242, 245, 255, 0.38) 100%
-    ) !important;
-    backdrop-filter: blur(24px) saturate(165%) brightness(1.04) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(165%) brightness(1.04) !important;
-    border: none !important;
-    border-color: transparent !important;
-    border-radius: 22px !important;
-    box-shadow:
-        0 22px 44px -12px rgba(24, 34, 78, 0.16),
-        0 8px 18px -6px rgba(24, 34, 78, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 1px 0 0 rgba(255, 255, 255, 0.55) !important;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                background-image 0.32s ease !important;
-}
-
-body.light-mode .glass:hover,
-body.light-mode .card:hover,
-body.light-mode .exec-card:hover,
-body.light-mode .project-card:hover,
-body.light-mode .certificate-card:hover,
-body.light-mode .cert-card:hover,
-body.light-mode .game-card:hover,
-body.light-mode .article-card:hover,
-body.light-mode .about-card:hover,
-body.light-mode .ide-hero-card:hover,
-body.light-mode .timeline-content:hover,
-body.light-mode .contact-container:hover {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        148deg,
-        rgba(255, 255, 255, 0.88) 0%,
-        rgba(255, 255, 255, 0.58) 54%,
-        rgba(246, 248, 255, 0.48) 100%
-    ) !important;
-    border: none !important;
-    border-color: transparent !important;
-    box-shadow:
-        0 28px 54px -12px rgba(24, 34, 78, 0.22),
-        0 10px 22px -6px rgba(99, 102, 241, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98),
-        inset 1px 0 0 rgba(255, 255, 255, 0.65) !important;
-}
-
-body.light-mode .project-card:hover,
-body.light-mode .certificate-card:hover,
-body.light-mode .cert-card:hover,
-body.light-mode .game-card:hover,
-body.light-mode .article-card:hover,
-body.light-mode .about-card:hover,
-body.light-mode .exec-card:hover,
-body.light-mode .timeline-content:hover {
-    transform: translateY(-3px) scale(1.005) !important;
-}
-
-body.light-mode .ide-topbar {
-    background: transparent !important;
-    border: none !important;
-    border-bottom: none !important;
-}
-
-body.light-mode .ide-code-area {
-    background: rgba(255, 255, 255, 0.56) !important;
-    border: none !important;
-    border-radius: 14px !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 2px 8px rgba(24, 34, 78, 0.05) !important;
-}
-
-body.light-mode .ide-code-area > div:not(.studio-preset-strip) {
-    color: #3730a3 !important;
-}
-
-body.light-mode .timeline-content:hover h3,
-body.light-mode .project-card:hover h3,
-body.light-mode .cert-card:hover h3,
-body.light-mode .certificate-card:hover h3,
-body.light-mode .game-card:hover h3,
-body.light-mode .article-card:hover h3,
-body.light-mode .about-card:hover h3 {
-    color: #0f172a !important;
-    text-shadow: none !important;
-}
-
-body.light-mode .navbar {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.80) 0%,
-        rgba(255, 255, 255, 0.50) 100%
-    ) !important;
-    backdrop-filter: blur(24px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
-    border: none !important;
-    box-shadow:
-        0 18px 36px -10px rgba(24, 34, 78, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
-}
-
-body.light-mode .btn:not(.ide-run-btn):not(.chat-send-btn),
-body.light-mode .preset-btn,
-body.light-mode .tag,
-body.light-mode .exec-tag,
-body.light-mode .skill-tag {
-    background-color: transparent !important;
-    background-image: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.82) 0%,
-        rgba(255, 255, 255, 0.48) 100%
-    ) !important;
-    backdrop-filter: blur(14px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
-    border: none !important;
-    color: #0f172a !important;
-    box-shadow:
-        0 10px 20px -6px rgba(24, 34, 78, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+body.light-mode .contact-container {
+    background: rgba(255, 255, 255, 0.64) !important;
+    background-color: rgba(255, 255, 255, 0.64) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(15, 23, 42, 0.10) !important;
 }
 
 @media (max-width: 768px) {
