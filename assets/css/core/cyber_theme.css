@@ -2257,18 +2257,16 @@ body:not(.light-mode) .timeline-content:hover {
     transform: translateY(-2px);
 }
 
-/* Remove boxy dashed neon border traces on cards hover */
-.glass::after, .card::after, .exec-card::after, .project-card::after,
-.certificate-card::after, .cert-card::after, .game-card::after,
-.article-card::after, .resume-card::after, .about-card::after,
-.terminal-card::after, #ide-hero-sandbox.ide-hero-card::after,
-.contact-container::after, .modal-content::after, .dsa-container::after,
-.neon-trace,
-body .glass::after, body .card::after, body .certificate-card::after,
-body .game-card::after, body .contact-container::after,
-body.light-mode .glass::after, body.light-mode .card::after {
+/* Restore animated green dashed hover trace on cards (keep navbar welcome pill clean) */
+#welcome-card::after {
     display: none !important;
     opacity: 0 !important;
+}
+
+body.light-mode .timeline-content:hover .neon-trace {
+    --trace-angle: 360deg !important;
+    opacity: 1 !important;
+    border-color: #000000 !important;
 }
 
 body:not(.light-mode) .glass:hover i,
