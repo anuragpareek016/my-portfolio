@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OBSIDIAN STUDIO ARCHITECTURAL GRID & FLASHLIGHT ENGINE
+   OBSIDIAN STUDIO ARCHITECTURAL GRID & FLASHLIGHT ENGINE (EDGE-TO-EDGE)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -33,8 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return {
                 isLight: true,
                 lineRGB: '15, 23, 42',
-                baseLineAlpha: 0.036,
-                baseTickAlpha: 0.11,
+                baseLineAlpha: 0.045,
+                baseTickAlpha: 0.135,
                 accentRGB: '15, 23, 42',
                 rimRGB: '71, 85, 105',
                 composite: 'source-over'
@@ -43,8 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return {
             isLight: false,
             lineRGB: '255, 255, 255',
-            baseLineAlpha: 0.032,
-            baseTickAlpha: 0.095,
+            baseLineAlpha: 0.048,
+            baseTickAlpha: 0.145,
             accentRGB: isSnake ? '0, 255, 65' : '0, 255, 102',
             rimRGB: '245, 245, 245',
             composite: 'lighter'
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
             smoothMouseY = -1000;
         }
 
-        // Layer 1: Clean 64px architectural grid & crosshairs
+        // Layer 1: Crisp edge-to-edge 64px architectural grid & crosshairs (no vignette clipping)
         ctx.globalCompositeOperation = 'source-over';
         ctx.lineWidth = 1;
         ctx.strokeStyle = `rgba(${palette.lineRGB}, ${palette.baseLineAlpha + currentScrollIntensity})`;
@@ -169,21 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.strokeStyle = `rgba(${palette.lineRGB}, ${palette.baseTickAlpha + currentScrollIntensity})`;
         ctx.stroke(tickPath);
 
-        // Layer 2: Soft radial vignette fade toward viewport edges
-        const cx = width * 0.5;
-        const cy = height * 0.42;
-        const maxR = Math.hypot(width, height) * 0.62;
-        const vignette = ctx.createRadialGradient(cx, cy, maxR * 0.18, cx, cy, maxR);
-        vignette.addColorStop(0, 'rgba(0, 0, 0, 1)');
-        vignette.addColorStop(0.65, 'rgba(0, 0, 0, 0.55)');
-        vignette.addColorStop(1, 'rgba(0, 0, 0, 0.10)');
-        ctx.globalCompositeOperation = 'destination-in';
-        ctx.fillStyle = vignette;
-        ctx.fillRect(0, 0, width, height);
-
         if (prefersReducedMotion) return;
 
-        // Layer 3: Subtle interactive element ambient rim
+        // Layer 2: Interactive element ambient highlight
         ctx.globalCompositeOperation = palette.composite;
         for (const [el, data] of activeTargets.entries()) {
             data.intensity += (data.targetIntensity - data.intensity) * 0.08;
@@ -198,8 +186,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const radius = Math.max(240, rect.width * 0.65);
             const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
-            grad.addColorStop(0, `rgba(${palette.accentRGB}, ${(palette.isLight ? 0.07 : 0.09) * data.intensity})`);
-            grad.addColorStop(0.55, `rgba(${palette.rimRGB}, ${(palette.isLight ? 0.03 : 0.045) * data.intensity})`);
+            grad.addColorStop(0, `rgba(${palette.accentRGB}, ${(palette.isLight ? 0.07 : 0.10) * data.intensity})`);
+            grad.addColorStop(0.55, `rgba(${palette.rimRGB}, ${(palette.isLight ? 0.03 : 0.05) * data.intensity})`);
             grad.addColorStop(1, `rgba(${palette.accentRGB}, 0)`);
 
             ctx.strokeStyle = grad;
@@ -207,12 +195,12 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.stroke(gridPath);
         }
 
-        // Layer 4: Silky 380px Studio Flashlight Beam
+        // Layer 3: Wide 380px Studio Flashlight Beam
         if (smoothMouseX > -500 && smoothMouseY > -500) {
             const flashRadius = 380;
 
             const ambientGlow = ctx.createRadialGradient(smoothMouseX, smoothMouseY, 0, smoothMouseX, smoothMouseY, flashRadius);
-            ambientGlow.addColorStop(0, palette.isLight ? 'rgba(15, 23, 42, 0.028)' : 'rgba(0, 255, 102, 0.028)');
+            ambientGlow.addColorStop(0, palette.isLight ? 'rgba(15, 23, 42, 0.028)' : 'rgba(0, 255, 102, 0.032)');
             ambientGlow.addColorStop(0.5, palette.isLight ? 'rgba(15, 23, 42, 0.01)' : 'rgba(245, 245, 245, 0.012)');
             ambientGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = ambientGlow;
@@ -221,16 +209,16 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.fill();
 
             const lineFlash = ctx.createRadialGradient(smoothMouseX, smoothMouseY, 0, smoothMouseX, smoothMouseY, flashRadius);
-            lineFlash.addColorStop(0, `rgba(${palette.accentRGB}, ${palette.isLight ? 0.13 : 0.14})`);
-            lineFlash.addColorStop(0.45, `rgba(${palette.rimRGB}, ${palette.isLight ? 0.06 : 0.075})`);
+            lineFlash.addColorStop(0, `rgba(${palette.accentRGB}, ${palette.isLight ? 0.14 : 0.16})`);
+            lineFlash.addColorStop(0.45, `rgba(${palette.rimRGB}, ${palette.isLight ? 0.06 : 0.08})`);
             lineFlash.addColorStop(1, `rgba(${palette.accentRGB}, 0)`);
             ctx.strokeStyle = lineFlash;
             ctx.lineWidth = 1;
             ctx.stroke(gridPath);
 
             const tickFlash = ctx.createRadialGradient(smoothMouseX, smoothMouseY, 0, smoothMouseX, smoothMouseY, flashRadius * 0.85);
-            tickFlash.addColorStop(0, `rgba(${palette.accentRGB}, ${palette.isLight ? 0.28 : 0.34})`);
-            tickFlash.addColorStop(0.5, `rgba(${palette.rimRGB}, ${palette.isLight ? 0.12 : 0.16})`);
+            tickFlash.addColorStop(0, `rgba(${palette.accentRGB}, ${palette.isLight ? 0.30 : 0.38})`);
+            tickFlash.addColorStop(0.5, `rgba(${palette.rimRGB}, ${palette.isLight ? 0.14 : 0.18})`);
             tickFlash.addColorStop(1, `rgba(${palette.accentRGB}, 0)`);
             ctx.strokeStyle = tickFlash;
             ctx.lineWidth = 1.25;
