@@ -24,69 +24,9 @@ body {
     background-attachment: fixed !important;
 }
 
-/* Obsidian Studio Top Spotlight + Matte Grain Layer */
+/* Remove Background Glows */
 .background-glow {
-    display: block !important;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    z-index: -2 !important;
-    pointer-events: none !important;
-    animation: none !important;
-    transform: none !important;
-    background:
-        radial-gradient(ellipse 75% 48% at 50% -6%, rgba(255, 255, 255, 0.055) 0%, rgba(0, 255, 102, 0.025) 45%, transparent 78%),
-        radial-gradient(circle at 82% 45%, rgba(0, 255, 102, 0.03) 0%, transparent 45%) !important;
-}
-
-.background-glow::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0.032;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 180px 180px;
-}
-
-body.light-mode .background-glow {
-    background:
-        radial-gradient(ellipse 75% 48% at 50% -6%, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0.015) 48%, transparent 78%),
-        radial-gradient(circle at 82% 45%, rgba(15, 23, 42, 0.025) 0%, transparent 45%) !important;
-}
-
-body.light-mode .background-glow::after {
-    opacity: 0.024;
-}
-
-/* Soft Atmospheric Halo Behind Hero Portrait / Studio Mark */
-.floating-wrapper {
-    position: relative !important;
-}
-
-.floating-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: -48px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: -2;
-    background: radial-gradient(circle, rgba(0, 255, 102, 0.11) 0%, rgba(245, 245, 245, 0.04) 44%, transparent 72%);
-    filter: blur(26px);
-    transform: translateZ(-35px);
-    animation: heroAuraPulse 7s ease-in-out infinite;
-}
-
-@keyframes heroAuraPulse {
-    0%, 100% { opacity: 0.72; transform: translateZ(-35px) scale(0.98); }
-    50% { opacity: 1; transform: translateZ(-35px) scale(1.04); }
-}
-
-body.light-mode .floating-wrapper::before {
-    background: radial-gradient(circle, rgba(15, 23, 42, 0.10) 0%, rgba(15, 23, 42, 0.03) 48%, transparent 74%);
+    display: none !important;
 }
 
 /* Headings */

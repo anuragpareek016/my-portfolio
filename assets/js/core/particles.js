@@ -1,124 +1,217 @@
 /**
- * Obsidian Studio Subtle Deep-Space Starfield (Gravitational Lensing Ready)
- * Sparse, quiet micro-specks that drift gently and lens lightly near cursor gravity.
+ * Particle Animation Script
+ * Creates a subtle, Google-style blue dotted particle field background.
+ * Now with mouse interaction!
  */
 
 const canvas = document.getElementById('particle-canvas');
 const ctx = canvas.getContext('2d');
 
-try {
-    sessionStorage.removeItem('particlesData');
-} catch (_) {}
+let particlesArray;
+let animationId;
 
-let width = 0;
-let height = 0;
-let stars = [];
-
-const pointer = {
-    x: -1000,
-    y: -1000,
-    active: false
+// Mouse State
+let mouse = {
+    x: null,
+    y: null,
+    radius: 150 // Interaction radius
 };
 
-window.addEventListener('mousemove', (e) => {
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-    pointer.active = true;
-}, { passive: true });
+window.addEventListener('mousemove', (event) => {
+    mouse.x = event.x;
+    mouse.y = event.y;
+});
 
-window.addEventListener('mouseleave', () => {
-    pointer.active = false;
-}, { passive: true });
-
-function buildStars() {
-    const isMobile = width < 768;
-    const count = isMobile ? 16 : 32;
-    stars = [];
-    for (let i = 0; i < count; i++) {
-        stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: 0.55 + Math.random() * 0.9,
-            vx: (Math.random() - 0.5) * 0.16,
-            vy: (Math.random() - 0.5) * 0.16,
-            alpha: 0.10 + Math.random() * 0.22,
-            phase: Math.random() * Math.PI * 2,
-            emerald: i % 4 === 0,
-            depth: 0.4 + Math.random() * 0.8
-        });
-    }
-}
-
-function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildStars();
-}
-
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-function drawFrame(timeMs) {
-    ctx.clearRect(0, 0, width, height);
-
-    const t = (timeMs || 0) * 0.001;
+window.addEventListener('click', (event) => {
+    const x = event.x;
+    const y = event.y;
+    // Account for parallax in initial position
+    // drawY = (this.y - scrollY * 0.1) % height
+    // so this.y should be roughly y + scrollY * 0.1
     const scrollY = window.scrollY;
-    const isLight = document.body.classList.contains('light-mode');
-    const isMobile = width < 768;
+    const particleY = y + scrollY * 0.1;
 
-    for (let i = 0; i < stars.length; i++) {
-        const s = stars[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        if (s.x < 0) s.x = width;
-        if (s.x > width) s.x = 0;
-        if (s.y < 0) s.y = height;
-        if (s.y > height) s.y = 0;
+    for (let i = 0; i < 8; i++) {
+        particlesArray.push(new Particle(x, particleY));
+    }
+});
 
-        let drawX = s.x;
-        let drawY = (s.y - scrollY * 0.06 * s.depth) % height;
-        if (drawY < 0) drawY += height;
+// Handle resizing
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
 
-        // Light gravitational pull toward cursor to match spacetime fabric distortion
-        if (pointer.active && !isMobile) {
-            const dx = pointer.x - drawX;
-            const dy = pointer.y - drawY;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < 260 * 260 && d2 > 4) {
-                const d = Math.sqrt(d2);
-                const gauss = Math.exp(-d2 / (2 * 100 * 100));
-                const pull = 24 * (d / (d + 22)) * gauss;
-                drawX += (dx / d) * pull;
-                drawY += (dy / d) * pull;
+window.addEventListener('resize', () => {
+    resizeCanvas();
+    init();
+});
+
+// Particle Class
+class Particle {
+    constructor(x, y) {
+        this.x = x || Math.random() * canvas.width;
+        this.y = y || Math.random() * canvas.height;
+        this.baseSize = Math.random() * 2 + 0.5; // Store base size
+        this.size = this.baseSize;
+        this.speedX = (Math.random() * 0.4 - 0.2); // Slow drift
+        this.speedY = (Math.random() * 0.4 - 0.2);
+
+        // If created by click, give a bit more random velocity
+        if (x && y) {
+            this.speedX = (Math.random() * 2 - 1);
+            this.speedY = (Math.random() * 2 - 1);
+        }
+
+        // Colors: Blue, Cyan, Violet (matching theme)
+        const colors = [
+            'rgba(108, 99, 255, 0.6)', // Primary Blue
+            'rgba(0, 212, 255, 0.6)',  // Secondary Cyan
+            'rgba(140, 82, 255, 0.6)'  // Violet accent
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+
+        // Opacity for fading
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.fadeSpeed = Math.random() * 0.002 + 0.001;
+        this.fadingIn = Math.random() < 0.5;
+
+        // Interaction
+        this.density = (Math.random() * 30) + 1;
+    }
+
+    update(scrollY) {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        // Wrap around screen
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
+
+        // Subtle opacity animation
+        if (this.fadingIn) {
+            this.opacity += this.fadeSpeed;
+            if (this.opacity >= 0.8) this.fadingIn = false;
+        } else {
+            this.opacity -= this.fadeSpeed;
+            if (this.opacity <= 0.1) this.fadingIn = true;
+        }
+
+        // Mouse Interaction (Skip on mobile to optimize CPU performance)
+        if (mouse.x != null && window.innerWidth >= 768) {
+            // Calculate apparent Y position for interaction
+            let apparentY = (this.y - scrollY * 0.1) % canvas.height;
+            if (apparentY < 0) apparentY += canvas.height;
+
+            let dx = mouse.x - this.x;
+            let dy = mouse.y - apparentY;
+            let distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < mouse.radius) {
+                // Gentle repulsion
+                const forceDirectionX = dx / distance;
+                const forceDirectionY = dy / distance;
+                const maxDistance = mouse.radius;
+                const force = (maxDistance - distance) / maxDistance;
+                const directionX = forceDirectionX * force * this.density;
+                const directionY = forceDirectionY * force * this.density;
+
+                this.x -= directionX;
+                this.y -= directionY;
+
+                // Slight size increase
+                if (this.size < this.baseSize * 2) {
+                    this.size += 0.2;
+                }
+            } else {
+                // Return to original size
+                if (this.size > this.baseSize) {
+                    this.size -= 0.1;
+                }
             }
         }
+    }
 
-        const twinkle = 0.75 + Math.sin(t * 1.3 + s.phase) * 0.25;
-        let alpha = s.alpha * twinkle;
-        let rgb = s.emerald ? '0, 255, 102' : '245, 245, 245';
-        if (isLight) {
-            rgb = s.emerald ? '16, 120, 72' : '15, 23, 42';
-            alpha *= 0.55;
-        }
-
-        ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+    draw(scrollY) {
+        ctx.fillStyle = this.color.replace('0.6)', `${this.opacity})`);
         ctx.beginPath();
-        ctx.arc(drawX, drawY, s.size, 0, Math.PI * 2);
+
+        // Calculate apparent Y position with parallax and wrapping
+        let drawY = (this.y - scrollY * 0.1) % canvas.height;
+        if (drawY < 0) drawY += canvas.height;
+
+        ctx.arc(this.x, drawY, this.size, 0, Math.PI * 2);
         ctx.fill();
     }
 }
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (prefersReducedMotion) {
-    drawFrame(0);
-} else {
-    function loop(ts) {
-        drawFrame(ts);
-        requestAnimationFrame(loop);
+function init() {
+    particlesArray = [];
+
+    // Check for saved state
+    const savedParticles = sessionStorage.getItem('particlesData');
+    if (savedParticles) {
+        const parsedParticles = JSON.parse(savedParticles);
+        parsedParticles.forEach(p => {
+            const particle = new Particle(p.x, p.y);
+            // Restore properties
+            particle.size = p.size;
+            particle.baseSize = p.baseSize;
+            particle.speedX = p.speedX;
+            particle.speedY = p.speedY;
+            particle.color = p.color;
+            particle.opacity = p.opacity;
+            particle.fadingIn = p.fadingIn;
+            particlesArray.push(particle);
+        });
+    } else {
+        // Density: 1 particle per 4000 pixels on desktop, 1 per 12000 pixels on mobile to maintain 60fps
+        const isMobile = window.innerWidth < 768;
+        const divisor = isMobile ? 12000 : 4000;
+        let numberOfParticles = (canvas.width * canvas.height) / divisor;
+        
+        // Enforce safe limits to avoid CPU bottlenecks on high-DPI screens
+        numberOfParticles = Math.min(isMobile ? 35 : 180, numberOfParticles);
+
+        for (let i = 0; i < numberOfParticles; i++) {
+            particlesArray.push(new Particle());
+        }
     }
-    requestAnimationFrame(loop);
 }
+
+// Save state before unload
+window.addEventListener('beforeunload', () => {
+    const particlesData = particlesArray.map(p => ({
+        x: p.x,
+        y: p.y,
+        size: p.size,
+        baseSize: p.baseSize,
+        speedX: p.speedX,
+        speedY: p.speedY,
+        color: p.color,
+        opacity: p.opacity,
+        fadingIn: p.fadingIn
+    }));
+    sessionStorage.setItem('particlesData', JSON.stringify(particlesData));
+});
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Parallax effect based on scroll
+    const scrollY = window.scrollY;
+
+    for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update(scrollY);
+        particlesArray[i].draw(scrollY);
+    }
+
+    animationId = requestAnimationFrame(animate);
+}
+
+// Start
+resizeCanvas();
+init();
+animate();
