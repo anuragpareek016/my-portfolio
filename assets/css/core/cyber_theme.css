@@ -252,26 +252,9 @@ input[type="range"]::-webkit-slider-thumb {
     letter-spacing: 0.05em !important;
 }
 
-/* Hide full-screen cross-axis lines so they never cut through text, portrait, or grain */
-.cyber-crosshair-x, .cyber-crosshair-y {
+/* Hide full-screen cross-axis lines & floating x/y cursor coords for a cleaner canvas */
+.cyber-crosshair-x, .cyber-crosshair-y, .cyber-coords {
     display: none !important;
-}
-.cyber-coords {
-    position: fixed;
-    color: rgba(255, 255, 255, 0.48);
-    text-shadow: none;
-    font-family: var(--font-primary);
-    font-size: 10px;
-    pointer-events: none;
-    z-index: 9999;
-    top: -100px;
-    left: -100px;
-    padding: 4px;
-    line-height: 1.2;
-}
-body.light-mode .cyber-coords {
-    color: rgba(15, 23, 42, 0.52) !important;
-    text-shadow: none !important;
 }
 
 /* ASCII Background Element */
@@ -1219,130 +1202,217 @@ body .glass:not(.timeline-content):hover::after, body .card:not(.timeline-conten
 }
 
 /* ==========================================================================
-   PREMIUM RADAR CURSOR
+   LIQUID GLASS LENS + KINETIC MICRO-DOT CURSOR (BORDERLESS)
    ========================================================================== */
 #radar-cursor-container {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     pointer-events: none;
     z-index: 10000001;
-    will-change: transform;
+    transition: opacity 0.22s ease;
 }
 
-.radar-spotlight {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100px;
-    height: 100px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
-    pointer-events: none;
-}
-
-.radar-main {
-    position: absolute;
-    top: 0; left: 0;
-    transform: translate(-50%, -50%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: transform 0.1s ease-out; /* For click scale */
-}
-
-/* Caret Mode */
-.radar-caret {
-    display: none;
-    width: 2px;
-    height: 20px;
-    background: #FFFFFF;
-    box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
-    border-radius: 1px;
-}
-
-.radar-text-mode .radar-svg {
-    display: none;
-}
-.radar-text-mode .radar-caret {
-    display: block;
-    animation: radar-caret-blink 1s infinite;
-}
-@keyframes radar-caret-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-}
-
-/* Base SVG styling */
-.radar-svg {
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
-}
-
-.radar-dot {
-    transition: fill 0.3s ease;
-}
-
-.radar-ring {
-    transition: r 0.3s ease, opacity 0.3s ease, stroke 0.3s ease;
-}
-
-/* Sweep Rotation */
-.radar-sweep {
-    transform-origin: 16px 16px;
-    animation: radar-spin 2.5s linear infinite;
-    will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-    .radar-sweep {
-        animation: none;
+@media (hover: none), (pointer: coarse) {
+    #radar-cursor-container {
+        display: none !important;
     }
 }
-@keyframes radar-spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+
+.liquid-cursor-lens {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    border-radius: 50%;
+    border: none !important;
+    background: radial-gradient(
+        circle at 36% 32%,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(128, 178, 255, 0.08) 52%,
+        rgba(255, 70, 186, 0.04) 80%,
+        transparent 100%
+    );
+    backdrop-filter: blur(2px) brightness(1.12) saturate(125%);
+    -webkit-backdrop-filter: blur(2px) brightness(1.12) saturate(125%);
+    box-shadow: 0 6px 18px rgba(4, 7, 26, 0.16) !important;
+    will-change: transform, width, height, margin, opacity;
+    transition:
+        width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        background 0.22s ease;
 }
 
-/* Hover States (Outer ring expands, sweeps faster, dot brightens) */
-.radar-hover .radar-svg {
-    transform: scale(1.12);
+.liquid-cursor-core {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    will-change: transform;
 }
-.radar-hover .radar-ring {
-    stroke: #FF3333 !important;
-    opacity: 0.8 !important;
+
+.liquid-cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    box-shadow: 0 0 12px rgba(165, 180, 252, 0.55) !important;
+    will-change: transform, width, height, margin, opacity;
+    transition:
+        width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.18s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
 }
-.radar-hover .radar-dot {
-    fill: #FF3333 !important;
-    filter: drop-shadow(0 0 4px #FF3333) !important;
+
+/* Interactive Button / Link Hover: soft glowing Liquid Glass halo */
+.liquid-cursor-lens.is-action {
+    width: 42px;
+    height: 42px;
+    margin-left: -21px;
+    margin-top: -21px;
+    background: radial-gradient(
+        circle at 38% 34%,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(138, 178, 255, 0.12) 52%,
+        rgba(255, 70, 186, 0.07) 82%,
+        transparent 100%
+    );
+    backdrop-filter: blur(3px) brightness(1.18) saturate(135%);
+    -webkit-backdrop-filter: blur(3px) brightness(1.18) saturate(135%);
 }
-.radar-hover .radar-sweep {
-    animation-duration: 1.2s;
+
+.liquid-cursor-core.is-action .liquid-cursor-dot {
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.65) !important;
 }
-.radar-hover .radar-sweep path:first-child {
-    stroke: #FF3333 !important;
+
+/* Card Hover: ultra-transparent optical lens so card text stays 100% readable */
+.liquid-cursor-lens.is-card {
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    background: radial-gradient(
+        circle at 36% 32%,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(128, 178, 255, 0.07) 56%,
+        transparent 100%
+    );
 }
-.radar-hover .radar-sweep path:last-child {
-    fill: rgba(255, 51, 51, 0.25) !important;
+
+/* Text Inputs / Editable IDE Code: clean sleek I-beam caret */
+.liquid-cursor-lens.is-text {
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    opacity: 0.35;
 }
-.radar-disabled {
-    opacity: 0.4;
+
+.liquid-cursor-core.is-text .liquid-cursor-dot {
+    width: 2px;
+    height: 20px;
+    margin-left: -1px;
+    margin-top: -10px;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Click Compression */
+.liquid-cursor-lens.is-pressed {
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
+    margin-top: -12px;
+}
+
+.liquid-cursor-core.is-pressed .liquid-cursor-dot {
+    width: 4.5px;
+    height: 4.5px;
+    margin-left: -2.25px;
+    margin-top: -2.25px;
+}
+
+.liquid-cursor-lens.is-disabled,
+.liquid-cursor-core.is-disabled {
+    opacity: 0.38;
     filter: grayscale(1);
 }
 
-/* Click / Ambient Pulse */
-.radar-click-pulse {
+/* Diffused borderless click wave at cursor */
+.liquid-cursor-ripple {
     position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 8px;
-    height: 8px;
-    border: 1px solid #FFFFFF;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    margin-top: -5px;
     border-radius: 50%;
-    animation: radar-click-expand 0.35s ease-out forwards;
+    border: none !important;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.34) 0%, rgba(128, 178, 255, 0.18) 55%, transparent 100%);
     pointer-events: none;
+    animation: liquid-cursor-bloom 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-@keyframes radar-click-expand {
-    0% { width: 8px; height: 8px; opacity: 0.8; }
-    100% { width: 45px; height: 45px; opacity: 0; }
+
+@keyframes liquid-cursor-bloom {
+    0% { transform: scale(1); opacity: 0.85; }
+    100% { transform: scale(4.6); opacity: 0; }
+}
+
+/* Snake Arcade Page Emerald Accent */
+.cursor-snake-mode .liquid-cursor-dot {
+    background: #00FF66 !important;
+    box-shadow: 0 0 14px rgba(0, 255, 102, 0.7) !important;
+}
+.cursor-snake-mode .liquid-cursor-lens {
+    background: radial-gradient(circle, rgba(0, 255, 102, 0.18) 0%, transparent 72%) !important;
+}
+
+/* Light Mode Cursor Adaptation */
+body.light-mode #radar-cursor-container .liquid-cursor-lens {
+    background: radial-gradient(
+        circle at 34% 30%,
+        rgba(99, 102, 241, 0.10) 0%,
+        rgba(236, 72, 153, 0.06) 55%,
+        rgba(15, 23, 42, 0.03) 84%,
+        transparent 100%
+    );
+    backdrop-filter: blur(2px) brightness(1.03) saturate(118%);
+    -webkit-backdrop-filter: blur(2px) brightness(1.03) saturate(118%);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07) !important;
+}
+
+body.light-mode #radar-cursor-container .liquid-cursor-lens.is-action {
+    background: radial-gradient(
+        circle at 36% 32%,
+        rgba(99, 102, 241, 0.16) 0%,
+        rgba(236, 72, 153, 0.10) 58%,
+        transparent 100%
+    );
+}
+
+body.light-mode #radar-cursor-container .liquid-cursor-dot {
+    background: #0f172a;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.28) !important;
+}
+
+body.light-mode #radar-cursor-container .liquid-cursor-ripple {
+    background: radial-gradient(circle, rgba(15, 23, 42, 0.22) 0%, rgba(99, 102, 241, 0.14) 55%, transparent 100%);
 }
 
 /* ==========================================================================

@@ -1,28 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Inject Cyber Crosshairs
-    const crossX = document.createElement('div');
-    crossX.className = 'cyber-crosshair-x';
-    document.body.appendChild(crossX);
-
-    const crossY = document.createElement('div');
-    crossY.className = 'cyber-crosshair-y';
-    document.body.appendChild(crossY);
-
-    const coords = document.createElement('div');
-    coords.className = 'cyber-coords';
-    document.body.appendChild(coords);
-
-    // Track mouse movement
-    document.addEventListener('mousemove', (e) => {
-        crossX.style.top = `${e.clientY}px`;
-        crossY.style.left = `${e.clientX}px`;
-        
-        coords.style.top = `${e.clientY + 10}px`;
-        coords.style.left = `${e.clientX + 10}px`;
-        coords.innerHTML = `x: ${e.clientX}<br>y: ${e.clientY}`;
-    });
-
-    // Inject System Status
+    // Inject System Status (floating cursor coordinates & axis crosshairs removed for clean UI)
     const statusBox = document.createElement('div');
     statusBox.className = 'system-status';
     document.body.appendChild(statusBox);
