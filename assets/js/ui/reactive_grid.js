@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.body.insertBefore(grainEl, backdrop.nextSibling);
 
-    // 3. Transparent Interactive Wave-Contour & Prism WebGL Canvas Layer
+    // 3. Transparent Interactive Wave-Contour & Prism WebGL Canvas Layer (between mesh & grain)
     const canvas = document.createElement('canvas');
     canvas.id = 'reactive-grid-canvas';
     Object.assign(canvas.style, {
@@ -59,10 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
         left: '0',
         width: '100vw',
         height: '100vh',
-        zIndex: '-1',
+        zIndex: '-2',
         pointerEvents: 'none'
     });
-    document.body.appendChild(canvas);
+    document.body.insertBefore(canvas, grainEl);
 
     let targetLight = document.body.classList.contains('light-mode') ? 1.0 : 0.0;
     let currentLight = targetLight;
