@@ -213,9 +213,6 @@ document.addEventListener('DOMContentLoaded', () => {
         spawnRipple(e.clientX, e.clientY, 1.0);
     }, { passive: true });
 
-    // Keep the luminous rectangular glass backlight plate exclusively on the Hero Identity nameplate
-    const interactiveSelectors = '.hero-identity-wrapper';
-
     document.addEventListener('mouseover', (e) => {
         if (e.target.closest('#hero-profile-container, .profile-img')) {
             orbHoverTarget = 1.0;
@@ -229,20 +226,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 orbHoverTarget = Math.max(orbHoverTarget, 0.78);
             }
         }
-        const target = e.target.closest(interactiveSelectors);
-        if (!target || !width || !height) return;
-
-        const isIdentity = target.classList.contains('hero-identity-wrapper');
-        if (isIdentity) pulseTarget = Math.max(pulseTarget, 0.80);
-
-        const rect = target.getBoundingClientRect();
-        const cx = (rect.left + rect.width * 0.5) / width;
-        const cy = 1.0 - ((rect.top + rect.height * 0.5) / height);
-        const hw = Math.max(0.03, (rect.width * 0.5) / width);
-        const hh = Math.max(0.03, (rect.height * 0.5) / height);
-
-        hoverRectTarget = [cx, cy, hw, hh];
-        hoverBoxIntensityTarget = isIdentity ? 1.0 : (target.classList.contains('btn') ? 0.65 : 0.88);
+        // Soft ambient pulse when hovering identity without drawing any rectangle around the name
+        if (e.target.closest('.hero-identity-wrapper')) {
+            pulseTarget = Math.max(pulseTarget, 0.65);
+        }
+        hoverBoxIntensityTarget = 0.0;
     }, { passive: true });
 
     document.addEventListener('mouseout', (e) => {
@@ -253,12 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
             !(e.relatedTarget && e.relatedTarget.closest('#hero-profile-container, .profile-img, .idea-bubble'))) {
             orbHoverTarget = 0.0;
         }
-        const target = e.target.closest(interactiveSelectors);
-        if (!target) return;
-        const toEl = e.relatedTarget ? e.relatedTarget.closest(interactiveSelectors) : null;
-        if (!toEl) {
-            hoverBoxIntensityTarget = 0.0;
-        }
+        hoverBoxIntensityTarget = 0.0;
     }, { passive: true });
 
     document.addEventListener('click', (e) => {

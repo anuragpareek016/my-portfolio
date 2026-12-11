@@ -155,12 +155,12 @@ h1, h2, h3, h4, h5, h6, .logo, .section-title, .hero-content h1 {
     fill: #FFFFFF !important;
 }
 
-/* Navbar */
+/* Navbar (borderless floating glass) */
 .navbar {
     background: rgba(10, 11, 18, 0.42) !important;
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: 0 12px 32px rgba(4, 7, 26, 0.24) !important;
     backdrop-filter: blur(18px) !important;
     -webkit-backdrop-filter: blur(18px) !important;
 }
@@ -169,9 +169,10 @@ body.light-mode {
     --glass-bg: rgba(255, 255, 255, 0.62) !important;
 }
 body.light-mode .navbar {
-    background: rgba(255, 255, 255, 0.42) !important;
-    border: 1px solid rgba(15, 23, 42, 0.08) !important;
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05) !important;
+    background: rgba(255, 255, 255, 0.56) !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
     backdrop-filter: blur(18px) !important;
     -webkit-backdrop-filter: blur(18px) !important;
 }
@@ -2130,28 +2131,38 @@ body:not(.light-mode) .ide-hero-card,
 body:not(.light-mode) .timeline-content,
 body:not(.light-mode) .contact-container,
 body:not(.light-mode) .modal-content,
-body:not(.light-mode) .dsa-container {
+body:not(.light-mode) .dsa-container,
+body:not(.light-mode) .skills-wrapper,
+body:not(.light-mode) .games-page .game-card,
+body:not(.light-mode) .certificates-page .certificate-card {
     background: rgba(7, 11, 34, 0.44) !important;
     background-color: rgba(7, 11, 34, 0.44) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 12px 32px rgba(4, 7, 26, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: 0 16px 38px rgba(4, 7, 26, 0.34), 0 4px 12px rgba(4, 7, 26, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
 body:not(.light-mode) .glass:hover,
 body:not(.light-mode) .card:hover,
+body:not(.light-mode) .exec-card:hover,
 body:not(.light-mode) .project-card:hover,
 body:not(.light-mode) .certificate-card:hover,
+body:not(.light-mode) .cert-card:hover,
 body:not(.light-mode) .game-card:hover,
 body:not(.light-mode) .article-card:hover,
 body:not(.light-mode) .about-card:hover,
 body:not(.light-mode) .ide-hero-card:hover,
 body:not(.light-mode) .timeline-content:hover,
-body:not(.light-mode) .contact-container:hover {
+body:not(.light-mode) .contact-container:hover,
+body:not(.light-mode) .games-page .game-card:hover,
+body:not(.light-mode) .certificates-page .certificate-card:hover {
     background: rgba(11, 16, 48, 0.58) !important;
     background-color: rgba(11, 16, 48, 0.58) !important;
-    border-color: rgba(199, 210, 254, 0.34) !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: 0 22px 44px rgba(4, 7, 26, 0.42), 0 8px 18px rgba(4, 7, 26, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
 
 body:not(.light-mode) .project-card:hover,
@@ -2196,13 +2207,33 @@ body:not(.light-mode) .project-card:hover svg {
 
 body:not(.light-mode) .navbar {
     background: rgba(7, 11, 34, 0.48) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 8px 26px rgba(4, 7, 26, 0.20) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: 0 12px 32px rgba(4, 7, 26, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-/* Light-mode adaptation keeps fluid mesh vibrant while protecting dark slate legibility */
+.theme-toggle-btn,
+#theme-toggle-btn,
+.hud-audio-pill,
+button.hud-audio-pill,
+.id-status-module,
+body.light-mode .id-status-module,
+.font-ctrl-btn,
+body.light-mode .font-ctrl-btn,
+html body.light-mode input[type="text"],
+html body.light-mode input[type="email"],
+html body.light-mode input[type="password"],
+html body.light-mode input:not([type="submit"]):not([type="button"]),
+html body.light-mode textarea,
+html body.light-mode select,
+html body.light-mode .chat-input-bar {
+    border: none !important;
+    border-color: transparent !important;
+}
+
+/* Light-mode adaptation keeps fluid mesh vibrant while protecting dark slate legibility (borderless) */
 body.light-mode .fluid-mesh-backdrop {
     background:
         radial-gradient(ellipse 68% 54% at 50% 0%, #e6ecff 0%, transparent 72%),
@@ -2218,16 +2249,57 @@ body.light-mode .fluid-ribbon {
 }
 body.light-mode .glass,
 body.light-mode .card,
+body.light-mode .exec-card,
 body.light-mode .project-card,
+body.light-mode .certificate-card,
+body.light-mode .cert-card,
+body.light-mode .game-card,
+body.light-mode .article-card,
+body.light-mode .resume-card,
 body.light-mode .about-card,
 body.light-mode .ide-hero-card,
 body.light-mode .timeline-content,
-body.light-mode .contact-container {
+body.light-mode .contact-container,
+body.light-mode .modal-content,
+body.light-mode .dsa-container,
+body.light-mode .skills-wrapper,
+body.light-mode .games-page .game-card,
+body.light-mode .certificates-page .certificate-card {
     background: rgba(255, 255, 255, 0.64) !important;
     background-color: rgba(255, 255, 255, 0.64) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(15, 23, 42, 0.10) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.80) !important;
+}
+
+body.light-mode .glass:hover,
+body.light-mode .card:hover,
+body.light-mode .exec-card:hover,
+body.light-mode .project-card:hover,
+body.light-mode .certificate-card:hover,
+body.light-mode .cert-card:hover,
+body.light-mode .game-card:hover,
+body.light-mode .article-card:hover,
+body.light-mode .about-card:hover,
+body.light-mode .ide-hero-card:hover,
+body.light-mode .timeline-content:hover,
+body.light-mode .contact-container:hover {
+    background: rgba(255, 255, 255, 0.78) !important;
+    background-color: rgba(255, 255, 255, 0.78) !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14), 0 6px 16px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.56) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
 }
 
 @media (max-width: 768px) {
