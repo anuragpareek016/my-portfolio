@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f0c29">
-            <meta property="og:type" content="website">
-    <title>Blog & Articles | Anurag Pareek</title>
+    <meta name="description" content="Engineering writing by Anurag Pareek — deep-dive essays on digital hardware fundamentals (CODE series) alongside production field notes at OpenFrontier Labs.">
+    <link rel="canonical" href="https://anurag.openfrontierlabs.tech/articles.html" />
+    <title>Writing &amp; Blog | Anurag Pareek</title>
 
     <!-- Intense Security Headers -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://kit.fontawesome.com https://ka-f.fontawesome.com https://cdn.jsdelivr.net blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://kit.fontawesome.com https://ka-f.fontawesome.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://kit.fontawesome.com https://ka-f.fontawesome.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://cdnjs.cloudflare.com https://kit.fontawesome.com https://ka-f.fontawesome.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'self' data: blob:;">
@@ -342,7 +343,7 @@
       "name": "Anurag Pareek",
       "url": "https://anurag.openfrontierlabs.tech/",
       "image": "https://anurag.openfrontierlabs.tech/assets/images/profile.webp",
-      "jobTitle": "Systems & AI Engineer",
+      "jobTitle": "Founder & Lead Engineer",
       "worksFor": {
         "@type": "Organization",
         "name": "OpenFrontier Labs",
@@ -355,7 +356,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=1519">
+    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=1520">
 </head>
 
 <body>
@@ -369,9 +370,9 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="resume.html">Resume</a></li>
             <li><a href="certificates.html">Certificates</a></li>
-            <li><a href="games.html">Arcade</a></li>
-            <li><a href="articles.html" class="active">Blog & Articles</a></li>
+            <li><a href="articles.html" class="active">Writing</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://openfrontierlabs.tech" target="_blank" rel="noopener noreferrer">Studio ↗</a></li>
         </ul>
         <div class="hamburger">
             <div class="line"></div>
@@ -382,33 +383,21 @@
 
     <section class="section games-page">
         <div class="container">
-            <!-- Tab Navigation -->
-            <div class="tab-buttons" style="display: flex; gap: 1rem; margin-bottom: 2rem; justify-content: center;">
-                <button class="btn primary tab-btn active" data-tab="blogs">Blog</button>
-                <button class="btn secondary tab-btn" data-tab="articles">Articles</button>
-            </div>
-
-            <!-- Blogs Tab (Merged from blog.html) -->
             <div id="tab-blogs" class="tab-content">
                 <div class="pinned-section-wrapper">
                     <div class="pinned-heading">
-                        <h2 class="section-title">Blog</h2>
+                        <h2 class="section-title">Engineering Writing</h2>
                     </div>
                     <div class="section-content">
-                        <p class="games-intro" style="margin-bottom: 2rem;">Read my latest tech deep-dives.</p>
+                        <p class="games-intro" style="margin-bottom: 1.5rem;">Published deep-dives from the CODE computing series, paired with production architecture field notes on <a href="https://openfrontierlabs.tech/research.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">OpenFrontier Labs Research ↗</a>.</p>
                         
-                        <!-- Categories (Horizontal pills) -->
                         <ul class="category-list" id="category-list">
                             <li class="active" data-category="All">All Posts</li>
-                            <!-- Categories injected by JS -->
                         </ul>
 
-                        <!-- List View (Grid exactly like Arcade) -->
                         <div id="posts-list" class="games-grid">
-                            <!-- Posts injected by JS -->
                         </div>
 
-                        <!-- Reader View -->
                         <div id="post-reader">
                             <div class="post-reader-top-bar">
                                 <div id="back-button"><i class="fa-solid fa-arrow-left"></i> Back to Posts</div>
@@ -422,83 +411,22 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Articles Tab -->
-            <div id="tab-articles" class="tab-content" style="display: none;">
-                <div class="pinned-section-wrapper">
-                    <div class="pinned-heading">
-                        <h2 class="section-title">Articles</h2>
-                    </div>
-                    <div class="section-content">
-                        <p class="games-intro">Thoughts, tutorials, and updates.</p>
-
-                        <div class="about-grid">
-                            <!-- Skeleton / Placeholder for Articles -->
-                            <div class="about-card glass fade-in-up">
-                                <div class="game-icon"
-                                    style="font-size: 2rem; margin-bottom: 1rem; color: var(--primary-color);">
-                                    <i class="fa-solid fa-pen-nib"></i>
-                                </div>
-                                <h3>Coming Soon</h3>
-                                <p>Stay tuned for insightful articles on Data Science, AI, and Web Development.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </section>
 
-
-
     <footer>
         <div class="footer-socials">
-            <a href="#" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank"
-                aria-label="Email" rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i></a>
-            <a href="https://www.linkedin.com/in/anuragpareek016" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i
-                    class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/anuragpareek016" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i
-                    class="fa-brands fa-github"></i></a>
+            <a href="mailto:anuragpareek@openfrontierlabs.tech" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/anuragpareek016" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/anuragpareek016" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
         </div>
-        <p>&copy; 2026 Anurag Pareek · OpenFrontier Labs. All rights reserved.</p>
+        <p>&copy; 2026 Anurag Pareek · OpenFrontier Labs · Guwahati, Assam, India · <a href="games.html" style="color:inherit;text-decoration:underline;">Retro Arcade</a> · <a href="https://openfrontierlabs.tech" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Studio Site ↗</a></p>
     </footer>
 
-    <script src="assets/js/core/script.js?v=1494" defer></script>
+    <script src="assets/js/core/script.js?v=1498" defer></script>
     <script src="assets/js/core/particles.js?v=1501" defer></script>
-    <script src="assets/js/pages/blog_logic.js?v=1494" defer></script>
-    <script>
-        // Tab Switching Logic
-        document.addEventListener('DOMContentLoaded', () => {
-            const tabBtns = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
-
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // Remove active class from all buttons
-                    tabBtns.forEach(b => {
-                        b.classList.remove('active');
-                        b.classList.remove('primary');
-                        b.classList.add('secondary');
-                    });
-                    // Add active class to clicked button
-                    btn.classList.add('active');
-                    btn.classList.remove('secondary');
-                    btn.classList.add('primary');
-
-                    // Hide all contents
-                    tabContents.forEach(content => content.style.display = 'none');
-                    // Show target content
-                    const targetId = `tab-${btn.dataset.tab}`;
-                    document.getElementById(targetId).style.display = 'block';
-                });
-            });
-        });
-    </script>
-    <script src="assets/js/features/sound_haptics.js?v=1494" defer></script>
-    <script src="assets/js/features/terminal.js?v=1494" defer></script>
+    <script src="assets/js/pages/blog_logic.js?v=1495" defer></script>
     <script src="assets/js/ui/reactive_grid.js?v=1514" defer></script>
-    <script src="assets/js/ui/cyber_ui.js?v=1495" defer></script>
     <script src="assets/js/ui/radar_cursor.js?v=1497" defer></script>
 </body>
 </html>

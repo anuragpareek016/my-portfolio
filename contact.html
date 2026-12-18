@@ -27,15 +27,15 @@
     <!-- OpenGraph / Structured SEO -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://anurag.openfrontierlabs.tech/contact.html">
-    <meta property="og:title" content="Contact Anurag Pareek - OpenFrontier Labs">
+    <meta property="og:title" content="Contact Anurag Pareek — OpenFrontier Labs">
     <meta property="og:description" content="Reach Anurag Pareek via anuragpareek@openfrontierlabs.tech or WhatsApp for AI automation, FastAPI, PostgreSQL RLS, and BI analytics.">
     <meta property="og:image" content="https://anurag.openfrontierlabs.tech/assets/images/profile.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://anurag.openfrontierlabs.tech/contact.html">
-    <meta name="twitter:title" content="Contact Anurag Pareek - OpenFrontier Labs">
+    <meta name="twitter:title" content="Contact Anurag Pareek — OpenFrontier Labs">
     <meta name="twitter:description" content="Reach Anurag Pareek for AI automation, data pipelines, or studio engineering engagements.">
     <meta name="twitter:image" content="https://anurag.openfrontierlabs.tech/assets/images/profile.webp">
-    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=1519">
+    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=1520">
     <link rel="stylesheet" href="assets/css/features/identity.css?v=1494">
 </head>
 
@@ -51,9 +51,9 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="resume.html">Resume</a></li>
             <li><a href="certificates.html">Certificates</a></li>
-            <li><a href="games.html">Arcade</a></li>
-            <li><a href="articles.html">Blog & Articles</a></li>
+            <li><a href="articles.html">Writing</a></li>
             <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="https://openfrontierlabs.tech" target="_blank" rel="noopener noreferrer">Studio ↗</a></li>
         </ul>
         <div class="hamburger">
             <div class="line"></div>
@@ -66,11 +66,8 @@
         <div class="container">
             <h2 class="section-title">Get in Touch</h2>
             <div class="contact-container glass fade-in-up">
-                <p class="contact-intro">Have a project in mind or just want to say hi? Fill out the form below
-                    and I'll
-                    get back to you as soon as possible.</p>
+                <p class="contact-intro">Guwahati, Assam, India · 4+ hrs daily Eastern Time overlap · Reply within 24 hours. Send an explicit brief via WhatsApp or Email below, or book a <a href="https://openfrontierlabs.tech/#contact" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Free 20-Min Fit Call at OpenFrontier Labs ↗</a>.</p>
 
-                <!-- Form redirects to WhatsApp via JS -->
                 <form id="whatsapp-form" class="contact-form">
                     <div class="form-group">
                         <label for="name">Name</label>
@@ -80,22 +77,29 @@
                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" required placeholder="Your Email">
                     </div>
-                    <div class="chat-input-bar">
-                        <textarea id="message" name="message" rows="1" required
-                            placeholder="Type a message or project bottleneck..."></textarea>
-                        <button type="submit" title="Send via WhatsApp" class="chat-send-btn" style="background: transparent; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 15px 0 0 !important; outline: none !important; min-width: 0 !important; min-height: 0 !important; width: auto !important; height: auto !important;"><i
-                                class="fa-brands fa-whatsapp"></i></button>
+                    <div class="form-group">
+                        <label for="message">Message / Engineering Scope</label>
+                        <div class="chat-input-bar">
+                            <textarea id="message" name="message" rows="3" required
+                                placeholder="Describe your role, question, or workflow bottleneck..."></textarea>
+                        </div>
                     </div>
+                    <div class="contact-action-row">
+                        <button type="submit" class="btn primary"><i class="fa-brands fa-whatsapp"></i> Continue on WhatsApp</button>
+                        <button type="button" id="portfolio-send-email" class="btn secondary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
+                    </div>
+                    <div id="portfolio-contact-confirm" class="portfolio-contact-confirm" hidden aria-live="polite"></div>
                 </form>
 
                 <div class="direct-contact">
-                    <p>Or reach out directly (anuragpareek@openfrontierlabs.tech):</p>
+                    <p>Or reach out directly (<code>anuragpareek@openfrontierlabs.tech</code>):</p>
                     <div class="contact-links">
-                        <a href="#" class="secure-contact contact-btn" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i> Email</a>
+                        <a href="mailto:anuragpareek@openfrontierlabs.tech" class="secure-contact contact-btn" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA=="><i class="fa-solid fa-envelope"></i> Email</a>
                         <a href="https://www.linkedin.com/in/anuragpareek016" target="_blank" class="contact-btn" rel="noopener noreferrer"><i
                                 class="fa-brands fa-linkedin"></i> LinkedIn</a>
                         <a href="https://github.com/anuragpareek016" target="_blank" class="contact-btn" rel="noopener noreferrer"><i
                                 class="fa-brands fa-github"></i> GitHub</a>
+                        <a href="https://openfrontierlabs.tech/#contact" target="_blank" class="contact-btn" rel="noopener noreferrer">Free 20-Min Fit Call ↗</a>
                     </div>
                 </div>
             </div>
@@ -104,25 +108,18 @@
 
     <footer>
         <div class="footer-socials">
-            <a href="#" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank"
-                aria-label="Email" rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i></a>
-            <a href="https://www.linkedin.com/in/anuragpareek016" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i
-                    class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/anuragpareek016" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i
-                    class="fa-brands fa-github"></i></a>
+            <a href="mailto:anuragpareek@openfrontierlabs.tech" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/anuragpareek016" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/anuragpareek016" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
         </div>
-        <p>&copy; 2026 Anurag Pareek · OpenFrontier Labs. All rights reserved.</p>
+        <p>&copy; 2026 Anurag Pareek · OpenFrontier Labs · Guwahati, Assam, India · <a href="games.html" style="color:inherit;text-decoration:underline;">Retro Arcade</a> · <a href="https://openfrontierlabs.tech" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Studio Site ↗</a></p>
     </footer>
 
-    <script src="assets/js/core/script.js?v=1497" defer></script>
+    <script src="assets/js/core/script.js?v=1498" defer></script>
     <script src="assets/js/core/particles.js?v=1501" defer></script>
-    <script src="assets/js/features/sound_haptics.js?v=1494" defer></script>
-    <script src="assets/js/features/terminal.js?v=1494" defer></script>
     <script src="assets/js/ui/reactive_grid.js?v=1514" defer></script>
-    <script src="assets/js/ui/cyber_ui.js?v=1495" defer></script>
     <script src="assets/js/ui/radar_cursor.js?v=1497" defer></script>
 
-    <!-- Schema.org Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -132,6 +129,7 @@
       "mainEntity": {
         "@type": "Person",
         "name": "Anurag Pareek",
+        "jobTitle": "Founder & Lead Engineer",
         "email": "anuragpareek@openfrontierlabs.tech",
         "url": "https://anurag.openfrontierlabs.tech/",
         "worksFor": {

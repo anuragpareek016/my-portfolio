@@ -184,36 +184,98 @@ document.addEventListener('DOMContentLoaded', () => {
             playSound();
         }, { passive: false });
     });
-    // WhatsApp Form Redirect
+    // WhatsApp + Email Form Dispatch with Honest Confirmation
     const whatsappForm = document.getElementById('whatsapp-form');
-    if (whatsappForm) {
-        whatsappForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+    const sendEmailBtn = document.getElementById('portfolio-send-email');
+    const confirmBox = document.getElementById('portfolio-contact-confirm');
 
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
+    function showContactConfirmation(channel, name, message) {
+        if (!confirmBox) return;
+        const ref = 'AP-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.floor(100 + Math.random() * 900);
+        confirmBox.hidden = false;
+        confirmBox.innerHTML = `
+            <strong>Brief Prepared · Ref ${escapeHTML(ref)} (${escapeHTML(channel)})</strong>
+            <p>Draft opened for ${escapeHTML(name || 'you')} to <code>anuragpareek@openfrontierlabs.tech</code>. Direct reply within 24 hours (4+ hrs Eastern Time overlap).</p>
+        `;
+    }
 
-            const formattedMessage = `Hello Anurag, I would like to get in touch.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}`;
-
-            const phoneNumber = '916900438634';
-            const whatsappURL = `https://wa.me/${phoneNumber}?text=${formattedMessage}`;
-
-            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+    if (sendEmailBtn && whatsappForm) {
+        sendEmailBtn.addEventListener('click', () => {
+            if (!whatsappForm.reportValidity()) return;
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const targetEmail = atob('YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==');
+            const subject = encodeURIComponent(`[Portfolio Inquiry] From ${name}`);
+            const body = encodeURIComponent(`Hi Anurag,\n\nName: ${name}\nEmail: ${email}\n\n${message}`);
+            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+            showContactConfirmation('Email Client', name, message);
         });
     }
 
-    // Render Skills
+    if (whatsappForm) {
+        whatsappForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const formattedMessage = `Hello Anurag, I would like to get in touch.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}`;
+            const phoneNumber = '916900438634';
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${formattedMessage}`;
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+            showContactConfirmation('WhatsApp', name, message);
+        });
+    }
+
+    // Render Skills (Grouped by Production Depth with Direct Proof Links)
     const skillsContainer = document.getElementById('skills-container');
     if (skillsContainer && typeof skillsData !== 'undefined') {
         skillsContainer.innerHTML = '';
-        skillsData.forEach(skill => {
-            const span = document.createElement('span');
-            span.className = 'skill-tag';
-            span.textContent = skill.name;
-            span.setAttribute('data-desc', skill.desc);
-            skillsContainer.appendChild(span);
-        });
+        if (skillsData.length && skillsData[0].tier) {
+            skillsContainer.classList.add('skills-wrapper--grouped');
+            skillsData.forEach(group => {
+                const section = document.createElement('div');
+                section.className = 'portfolio-skill-group';
+
+                const header = document.createElement('div');
+                header.className = 'portfolio-skill-group-header';
+                header.innerHTML = `<span class="portfolio-skill-tier">${escapeHTML(group.tier)}</span><span class="portfolio-skill-sub">${escapeHTML(group.subtitle || '')}</span>`;
+                section.appendChild(header);
+
+                const tagsWrap = document.createElement('div');
+                tagsWrap.className = 'portfolio-skill-tags';
+                (group.items || []).forEach(skill => {
+                    const el = document.createElement(skill.url ? 'a' : 'span');
+                    el.className = 'skill-tag';
+                    el.textContent = skill.name;
+                    el.setAttribute('data-desc', skill.desc);
+                    if (skill.url) {
+                        el.href = skill.url;
+                        if (skill.url.startsWith('http')) {
+                            el.target = '_blank';
+                            el.rel = 'noopener noreferrer';
+                        }
+                        if (skill.proof) {
+                            const badge = document.createElement('span');
+                            badge.className = 'portfolio-skill-proof';
+                            badge.textContent = ` · ${skill.proof}`;
+                            el.appendChild(badge);
+                        }
+                    }
+                    tagsWrap.appendChild(el);
+                });
+                section.appendChild(tagsWrap);
+                skillsContainer.appendChild(section);
+            });
+        } else {
+            skillsData.forEach(skill => {
+                const span = document.createElement('span');
+                span.className = 'skill-tag';
+                span.textContent = skill.name;
+                span.setAttribute('data-desc', skill.desc);
+                skillsContainer.appendChild(span);
+            });
+        }
     }
 
     // Render Experience
@@ -247,25 +309,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Render Projects
+    // Render Projects with Explicit Provenance Label (no fake login-walled Live links)
     const projectsContainer = document.getElementById('projects-container');
     if (projectsContainer && typeof projectsData !== 'undefined') {
         projectsContainer.innerHTML = '';
         projectsData.forEach((project, index) => {
             const card = document.createElement('div');
             card.className = `about-card glass scroll-reveal delay-${(index % 3) * 100}`;
-            const cornerRepoHTML = project.repo
-                ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="project-corner-repo" aria-label="${escapeHTML(project.title)} GitHub repository" title="View on GitHub"><i class="fa-brands fa-github"></i></a>`
-                : '';
+            const cornerLink = project.repo
+                ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="project-corner-repo" aria-label="${escapeHTML(project.title)} GitHub repository" title="View Source on GitHub"><i class="fa-brands fa-github"></i></a>`
+                : (project.proofHref ? `<a href="${escapeHTML(project.proofHref)}" class="project-corner-repo" aria-label="${escapeHTML(project.title)} case study" title="View Internship Context"><i class="fa-solid fa-arrow-right"></i></a>` : '');
+            const kindPill = project.kind ? `<span class="portfolio-kind-pill">${escapeHTML(project.kind)}</span>` : '';
+            const proofNote = project.proofNote ? `<span class="portfolio-proof-note">${escapeHTML(project.proofNote)}</span>` : '';
             const stackTags = (project.stack || [])
                 .map(tag => `<span class="exec-tag">#${escapeHTML(tag)}</span>`)
                 .join('');
 
             card.innerHTML = `
-                ${cornerRepoHTML}
+                ${cornerLink}
                 <div class="project-card-top">
+                    ${kindPill}
                     <h3>${escapeHTML(project.title)}</h3>
                     <p>${escapeHTML(project.desc)}</p>
+                    ${proofNote}
                 </div>
                 ${stackTags ? `<div class="project-card-bottom"><div class="exec-tags">${stackTags}</div></div>` : ''}
             `;
@@ -303,7 +369,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroSection = document.querySelector('.hero');
     const profileContainer = document.querySelector('.profile-image-container');
 
-    if (heroSection && profileContainer) {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (heroSection && profileContainer && !prefersReducedMotion) {
         heroSection.addEventListener('mousemove', (e) => {
             const { offsetWidth: width, offsetHeight: height } = heroSection;
             const { clientX: x, clientY: y } = e;
@@ -463,10 +531,10 @@ window.downloadVCard = function() {
 VERSION:3.0
 N:Pareek;Anurag;;;
 FN:Anurag Pareek
-TITLE:Systems & AI Engineer - OpenFrontier Labs
+TITLE:Founder & Lead Engineer, OpenFrontier Labs
 EMAIL:anuragpareek@openfrontierlabs.tech
 URL:https://anurag.openfrontierlabs.tech
-NOTE:AI Automation, FastAPI, Postgres RLS, Power BI & Edge CV - https://openfrontierlabs.tech
+NOTE:Founder & Lead Engineer, OpenFrontier Labs (Guwahati, Assam, India) - https://openfrontierlabs.tech
 END:VCARD`;
     
     const blob = new Blob([vcard], { type: 'text/vcard' });
@@ -488,7 +556,7 @@ END:VCARD`;
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Anurag Pareek",
-        "jobTitle": "Systems & AI Engineer",
+        "jobTitle": "Founder & Lead Engineer",
         "worksFor": {
             "@type": "Organization",
             "name": "OpenFrontier Labs",
@@ -559,119 +627,57 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Create button container
-    const themeBtn = document.createElement('button');
-    themeBtn.id = 'theme-toggle-btn';
-    themeBtn.className = 'theme-toggle-btn';
-    themeBtn.setAttribute('aria-label', 'Toggle light/dark theme');
-    
-    const savedTheme = localStorage.getItem('theme-preference') || 'dark';
-    
-    // High-fidelity custom SVG structure that morphs from crescent moon to eclipse to sun
-    themeBtn.innerHTML = `
-        <svg class="theme-toggle-svg" viewBox="-6 -6 36 36" width="38" height="38">
-            <circle class="sun-corona" cx="12" cy="12" r="5" />
-            <mask id="moon-mask-icon">
-                <rect x="0" y="0" width="24" height="24" fill="white" />
-                <circle class="moon-cutter" cx="17" cy="7" r="6" fill="black" />
-            </mask>
-            <g class="sun-rays">
-                <line x1="12" y1="1" x2="12" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="1" y1="12" x2="3" y2="12" />
-                <line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </g>
-            <circle class="sun-body" cx="12" cy="12" r="6" mask="url(#moon-mask-icon)" />
-        </svg>
-    `;
-    document.body.appendChild(themeBtn);
-
-    // Apply active class state for initial light load
-    if (savedTheme === 'light') {
-        document.body.classList.add('light-mode');
-    }
-
     const updateHeroImages = (isLight) => {
         const heroNormalImg = document.getElementById('hero-normal-img');
         const evervaultImg = document.querySelector('.evervault-img');
         if (heroNormalImg) heroNormalImg.src = isLight ? 'assets/images/profile-light.png' : 'assets/images/profile.webp';
         if (evervaultImg) evervaultImg.src = isLight ? 'assets/images/profile-light.png' : 'assets/images/profile.webp';
     };
-    
-    // Initial hero image setup
+
+    const savedTheme = localStorage.getItem('theme-preference') || 'dark';
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+    }
     updateHeroImages(savedTheme === 'light');
 
-    themeBtn.addEventListener('click', (e) => {
-        // 1. Trigger Eclipse Rotation State on Button
-        themeBtn.classList.add('animating');
-        
-        // Calculate coords and radius for circular wave reveal
-        const rect = themeBtn.getBoundingClientRect();
-        const x = rect.left + rect.width / 2;
-        const y = rect.top + rect.height / 2;
-        const endRadius = Math.hypot(
-            Math.max(x, window.innerWidth - x),
-            Math.max(y, window.innerHeight - y)
-        );
-        document.documentElement.style.setProperty('--click-x', `${x}px`);
-        document.documentElement.style.setProperty('--click-y', `${y}px`);
-        document.documentElement.style.setProperty('--click-radius', `${endRadius}px`);
+    // Inject clean inline Theme Switch into Footer instead of fixed corner floating button
+    const footerEl = document.querySelector('footer');
+    let footerThemeBtn = document.querySelector('[data-portfolio-theme-toggle="1"]');
+    if (footerEl && !footerThemeBtn) {
+        footerThemeBtn = document.createElement('button');
+        footerThemeBtn.type = 'button';
+        footerThemeBtn.className = 'portfolio-footer-theme-btn';
+        footerThemeBtn.setAttribute('data-portfolio-theme-toggle', '1');
+        footerThemeBtn.setAttribute('aria-label', 'Toggle light or dark theme');
+        footerEl.appendChild(footerThemeBtn);
+    }
 
-        // 2. Perform Eclipse Morph & Reveal Sequence
-        setTimeout(() => {
-            const performThemeSwap = () => {
+    const syncThemeLabel = () => {
+        const isLight = document.body.classList.contains('light-mode');
+        if (footerThemeBtn) {
+            footerThemeBtn.innerHTML = isLight
+                ? '<i class="fa-solid fa-moon" aria-hidden="true"></i> Switch to Dark Mode'
+                : '<i class="fa-solid fa-sun" aria-hidden="true"></i> Switch to Light Mode';
+        }
+    };
+    syncThemeLabel();
+
+    if (footerThemeBtn) {
+        footerThemeBtn.addEventListener('click', () => {
+            const performSwap = () => {
                 const isLight = document.body.classList.toggle('light-mode');
                 localStorage.setItem('theme-preference', isLight ? 'light' : 'dark');
-                
                 updateHeroImages(isLight);
-                
-                if (window.updateGridTheme) {
-                    window.updateGridTheme();
-                }
+                syncThemeLabel();
+                if (window.updateGridTheme) window.updateGridTheme();
             };
-
-            // Support circular view transitions on supported browsers (Chrome, Edge, Safari 18+)
-            if (document.startViewTransition) {
-                document.startViewTransition(performThemeSwap);
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (document.startViewTransition && !reduced) {
+                document.startViewTransition(performSwap);
             } else {
-                performThemeSwap();
+                performSwap();
             }
-
-            // 3. Complete Morph, add Golden Spark particles, reset classes
-            setTimeout(() => {
-                themeBtn.classList.remove('animating');
-                createShimmerParticles(themeBtn);
-            }, 100);
-        }, 150);
-    });
-
-    function createShimmerParticles(parent) {
-        const rect = parent.getBoundingClientRect();
-        const center = {
-            x: rect.left + rect.width / 2,
-            y: rect.top + rect.height / 2
-        };
-        
-        for (let i = 0; i < 10; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'theme-shimmer-particle';
-            const angle = (i / 10) * Math.PI * 2 + (Math.random() * 0.4);
-            const speed = 25 + Math.random() * 25;
-            const tx = Math.cos(angle) * speed;
-            const ty = Math.sin(angle) * speed;
-            
-            particle.style.setProperty('--tx', `${tx}px`);
-            particle.style.setProperty('--ty', `${ty}px`);
-            particle.style.left = `${center.x}px`;
-            particle.style.top = `${center.y}px`;
-            
-            document.body.appendChild(particle);
-            setTimeout(() => particle.remove(), 800);
-        }
+        });
     }
 });
 

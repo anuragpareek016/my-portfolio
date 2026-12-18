@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ap-portfolio-v2026-openfrontier';
+const CACHE_NAME = 'ap-portfolio-v2026-12-openfrontier';
 
 const PRECACHE_ASSETS = [
     '/',
@@ -12,12 +12,9 @@ const PRECACHE_ASSETS = [
     '/assets/css/features/intense_pack.css',
     '/assets/js/core/script.js',
     '/assets/js/core/particles.js',
-    '/assets/js/features/terminal.js',
-    '/assets/js/features/sound_haptics.js',
     '/assets/js/pages/resume.js',
     '/assets/js/data/resume_data.js',
     '/assets/css/core/cyber_theme.css',
-    '/assets/js/ui/cyber_ui.js',
     '/assets/js/ui/evervault_portrait.js',
     '/manifest.json',
     '/offline.html'

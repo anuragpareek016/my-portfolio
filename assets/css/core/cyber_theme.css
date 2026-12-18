@@ -2391,5 +2391,246 @@ body.light-mode .navbar {
 }
 /* === END FLUID NEON MESH STYLE OVERRIDE === */
 
+/* === AUDIT ALIGNMENT STYLES (SKILLS GROUPS, PROVENANCE, WRITING, CONTACT & RESUME FALLBACK) === */
+html body .hero {
+    height: auto !important;
+    min-height: 100vh !important;
+    padding-top: 112px !important;
+    padding-bottom: 52px !important;
+}
+
+.pinned-section-wrapper .section-content .games-intro {
+    margin-left: 0 !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+#theme-toggle-btn,
+#hud-audio-toggle,
+.system-status,
+#hero-cli-trigger {
+    display: none !important;
+}
+
+.portfolio-footer-theme-btn {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.portfolio-footer-theme-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+body.light-mode .portfolio-footer-theme-btn {
+    border-color: rgba(15, 23, 42, 0.18);
+    background: rgba(15, 23, 42, 0.06);
+    color: #0f172a;
+}
+
+.portfolio-kind-pill {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(124, 58, 237, 0.22);
+    color: #e9d5ff;
+}
+
+body.light-mode .portfolio-kind-pill {
+    background: rgba(91, 33, 182, 0.11);
+    color: #4c1d95;
+}
+
+.portfolio-proof-note {
+    display: block;
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    opacity: 0.72;
+}
+
+.skills-wrapper--grouped {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1.35rem !important;
+    padding: 1.75rem 2rem !important;
+}
+
+.portfolio-skill-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.portfolio-skill-group-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.portfolio-skill-tier {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+}
+
+body.light-mode .portfolio-skill-tier {
+    color: #1d4ed8;
+}
+
+.portfolio-skill-sub {
+    font-size: 0.84rem;
+    opacity: 0.74;
+}
+
+.portfolio-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.portfolio-skill-tags a.skill-tag {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.9rem;
+}
+
+.portfolio-skill-proof {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    opacity: 0.72;
+}
+
+.certificates-page .certificates-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.4rem !important;
+}
+
+.portfolio-cert-section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.86rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+    margin: 0.4rem 0 0;
+}
+
+body.light-mode .portfolio-cert-section-title {
+    color: #1e40af;
+}
+
+.portfolio-cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+}
+
+.cert-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.cert-verify-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+body.light-mode .cert-verify-link {
+    color: #1d4ed8;
+}
+
+.contact-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.portfolio-contact-confirm {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.portfolio-resume-text {
+    max-width: 900px;
+    margin: 28px auto 0;
+    padding: 24px 28px;
+    border-radius: 18px;
+}
+
+.portfolio-resume-text h3 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+}
+
+.portfolio-resume-text h4 {
+    margin: 14px 0 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.82;
+}
+
+.portfolio-resume-text p,
+.portfolio-resume-text li {
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.portfolio-writing-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fluid-ribbon,
+    .idea-bubble,
+    .floating-wrapper,
+    .scroll-reveal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+
 
 

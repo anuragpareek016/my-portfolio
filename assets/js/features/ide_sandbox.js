@@ -25,7 +25,7 @@ function initIDESandbox() {
         <div class="ide-code-area">
             <div style="color: #6c5ce7; margin-bottom: 6px;">// Edit properties below &amp; click Run Code!</div>
             <textarea id="ide-code-editor" class="ide-textarea" spellcheck="false">const Anurag = {
-    role: "AI &amp; Data Systems Engineer",
+    role: "Founder &amp; Lead Engineer",
     studio: "OpenFrontier Labs",
     stack: "FastAPI · Postgres RLS · Power BI"
 };</textarea>
@@ -50,7 +50,7 @@ function initIDESandbox() {
             const roleMatch = code.match(/role:\s*["']([^"']+)["']/);
             const stackMatch = code.match(/stack:\s*["']([^"']+)["']/);
 
-            const newRole = roleMatch ? roleMatch[1] : "AI & Data Systems Engineer";
+            const newRole = roleMatch ? roleMatch[1] : "Founder & Lead Engineer";
             const newStack = stackMatch ? stackMatch[1] : "FastAPI · Postgres RLS";
 
             if (subtitle) {
