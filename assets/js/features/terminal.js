@@ -330,7 +330,7 @@ function initQuakeTerm() {
                     <div style="color:#6c5ce7;">Executing: <code>SELECT role, impact, status FROM staff_engineers WHERE name = 'Anurag';</code></div>
                     <table style="width:100%; text-align:left; margin-top:4px; border-collapse:collapse; font-size:0.8rem; color:#e1e1e6;">
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:#00d2ff;"><th>role</th><th>impact</th><th>status</th></tr>
-                        <tr><td>Principal Systems Engineer</td><td>OpenFrontier Labs (400x PDF / &lt;300ms RAG)</td><td style="color:#2ed573;">AVAILABLE</td></tr>
+                        <tr><td>GenAI Engineer</td><td>OpenFrontier Labs</td><td style="color:#2ed573;">AVAILABLE</td></tr>
                     </table>
                 `);
             } else if (cmd === 'arcade' || cmd === 'snake') {

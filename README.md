@@ -1,6 +1,6 @@
 # Anurag Pareek — Personal Engineering Portfolio
 
-Personal portfolio for **Anurag Pareek** ([https://anurag.openfrontierlabs.tech](https://anurag.openfrontierlabs.tech)), Founder &amp; Principal Systems Engineer at **[OpenFrontier Labs](https://openfrontierlabs.tech)**.
+Personal portfolio for **Anurag Pareek** ([https://anurag.openfrontierlabs.tech](https://anurag.openfrontierlabs.tech)), Founder &amp; GenAI Engineer at **[OpenFrontier Labs](https://openfrontierlabs.tech)**.
 
 ## Architecture
 - Pure zero-build static Multi-Page Application (HTML5, CSS3, ES6 JavaScript) deployed via GitHub Pages.
